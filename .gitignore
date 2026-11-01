@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large datasets - keep locally
+data/TED_Talk.csv
+data/ted_talks_features.csv
+data/ted_talks_raw.csv
+data/ted_talks_processed.csv

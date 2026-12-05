@@ -1897,7 +1897,7 @@ def render_auth_page() -> None:
             "</svg>"
         )
         render_html(
-            f'<a class="google-oauth-btn" href="{html.escape(google_url)}" target="_top">{google_svg}<span>Continue with Google</span></a>'
+            f'<a class="google-oauth-btn" href="{html.escape(google_url)}" target="_blank" rel="noopener noreferrer">{google_svg}<span>Continue with Google</span></a>'
         )
     else:
         st.button("Continue with Google (Configure in .streamlit/secrets.toml)", key="google_unconfigured_btn", disabled=True, width="stretch")

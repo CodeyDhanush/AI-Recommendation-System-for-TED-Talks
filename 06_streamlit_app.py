@@ -557,16 +557,22 @@ def inject_pro_theme_css() -> None:
         div.st-key-search_query div[data-testid="InputInstructions"] {
             display: none !important;
         }
+        div.st-key-search_query div[data-testid="stTextInputRootElement"],
         div.st-key-search_query div[data-baseweb="input"],
         div.st-key-search_query div[data-baseweb="base-input"] {
             background-color: transparent !important;
-            border: none !important;
+            border: 0 !important;
+            border-width: 0 !important;
+            border-style: none !important;
             box-shadow: none !important;
+            outline: none !important;
             border-radius: 40px 0 0 40px !important;
             width: 100% !important;
             height: 40px !important;
             min-height: 40px !important;
+            max-height: 40px !important;
             padding: 0 !important;
+            margin: 0 !important;
         }
         div.st-key-search_query input {
             background-color: #121212 !important;
@@ -1276,9 +1282,37 @@ def inject_pro_theme_css() -> None:
             flex-wrap: nowrap !important;
             gap: 0 !important;
             align-items: center !important;
-            padding-bottom: 10px !important;
+            padding: 0 0 10px 0 !important;
             border-bottom: 1px solid #1E1E1E !important;
-            margin-bottom: 6px !important;
+            margin: 0 0 6px 0 !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+            display: flex !important;
+            align-items: center !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            max-height: 38px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stVerticalBlockBorderWrapper"],
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stVerticalBlockBorderWrapper"] > div,
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stVerticalBlock"],
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stLayoutWrapper"],
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.element-container,
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stElementContainer,
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton,
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTextInput"] {
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0 !important;
+            width: 100% !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            max-height: 38px !important;
+            display: flex !important;
+            align-items: center !important;
         }
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
             flex: 0 0 38px !important;
@@ -1373,12 +1407,21 @@ def inject_pro_theme_css() -> None:
         div.st-key-mobile_search_input div[data-testid="InputInstructions"] {
             display: none !important;
         }
+        div.st-key-mobile_search_input div[data-testid="stTextInputRootElement"],
         div.st-key-mobile_search_input div[data-baseweb="input"],
         div.st-key-mobile_search_input div[data-baseweb="base-input"] {
             background-color: transparent !important;
-            border: none !important;
+            border: 0 !important;
+            border-width: 0 !important;
+            border-style: none !important;
             box-shadow: none !important;
+            outline: none !important;
             padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            max-height: 38px !important;
         }
         div.st-key-mobile_search_input input {
             background-color: #222222 !important;
@@ -1387,9 +1430,17 @@ def inject_pro_theme_css() -> None:
             border-radius: 999px 0 0 999px !important;
             height: 38px !important;
             min-height: 38px !important;
+            max-height: 38px !important;
             padding: 0 8px 0 16px !important;
+            margin: 0 !important;
             font-size: 0.94rem !important;
             color: #FFFFFF !important;
+            box-sizing: border-box !important;
+        }
+        div.st-key-mobile_search_input input:focus {
+            border-color: #303030 !important;
+            box-shadow: none !important;
+            outline: none !important;
         }
         div[class*="st-key-yt_mob_hist_row_"] div[data-testid="stHorizontalBlock"] {
             display: flex !important;
@@ -1422,6 +1473,13 @@ def inject_pro_theme_css() -> None:
             font-weight: 500 !important;
             color: #F1F1F1 !important;
             min-height: 44px !important;
+        }
+        div[class*="st-key-yt_mob_hist_row_"] .stButton > button > div,
+        div[class*="st-key-yt_mob_hist_row_"] .stButton > button p {
+            width: 100% !important;
+            text-align: left !important;
+            justify-content: flex-start !important;
+            margin: 0 !important;
         }
         div[class*="st-key-yt_mob_hist_row_"] .stButton > button:hover {
             background-color: #161616 !important;

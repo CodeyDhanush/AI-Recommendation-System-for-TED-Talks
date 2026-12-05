@@ -546,12 +546,16 @@ def inject_pro_theme_css() -> None:
             width: 100% !important;
             gap: 0 !important;
         }
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] div.stButton [data-testid="stTooltipIcon"],
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] div.stButton [data-testid="stTooltipIcon"] button {
+            display: none !important;
+        }
         div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] div.stButton > div:has(> button) {
             display: flex !important;
             align-items: center !important;
             height: 40px !important;
         }
-        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] div.stButton button {
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] div.stButton > div:has(> button) > button {
             display: flex !important;
         }
         div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] div[data-testid="stMarkdownContainer"] {
@@ -1336,7 +1340,11 @@ def inject_pro_theme_css() -> None:
             flex-direction: row !important;
             align-items: center !important;
         }
-        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton button {
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton [data-testid="stTooltipIcon"],
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton [data-testid="stTooltipIcon"] button {
+            display: none !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton > div:has(> button) > button {
             display: flex !important;
         }
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTextInput"] {

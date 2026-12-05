@@ -1373,19 +1373,25 @@ def inject_pro_theme_css() -> None:
         @media (max-width: 767px) {
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             .block-container {
-                padding: 0.8rem 0.9rem 2.5rem 0.9rem !important;
+                padding: 0.9rem 0.9rem 2.5rem 0.9rem !important;
                 max-width: 100% !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) > div:has(> header[data-testid="stHeader"]) {
+                position: relative !important;
                 flex: 1 1 100% !important;
                 width: 100% !important;
                 max-width: 100vw !important;
                 min-width: 0 !important;
-                padding-top: 60px !important;
+                padding-top: 0 !important;
+                height: 100dvh !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) section[data-testid="stMain"] {
-                top: 60px !important;
-                height: calc(100dvh - 60px) !important;
+                position: absolute !important;
+                top: 61px !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                height: calc(100dvh - 61px) !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) .block-container {
@@ -1418,6 +1424,8 @@ def inject_pro_theme_css() -> None:
             div.st-key-yt_topbar {
                 height: 60px !important;
                 min-height: 60px !important;
+                max-height: 60px !important;
+                overflow: hidden !important;
                 padding: 0 12px !important;
             }
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] {

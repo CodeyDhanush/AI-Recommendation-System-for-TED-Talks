@@ -1528,12 +1528,14 @@ def init_state(min_year: int, max_year: int, catalog_size: int) -> None:
         for k in ("error", "state", "code", "scope", "authuser", "prompt"):
             if k in st.query_params:
                 del st.query_params[k]
+        st.session_state.pop("_google_auth_url", None)
         st.session_state["oauth_error"] = f"Google sign-in was cancelled or denied ({oauth_err})."
         st.session_state["active_page"] = "Auth"
     elif oauth_code and oauth_state:
         for k in ("code", "state", "scope", "authuser", "prompt"):
             if k in st.query_params:
                 del st.query_params[k]
+        st.session_state.pop("_google_auth_url", None)
         cid, csec, ruri = get_google_oauth_config()
         if not (cid and csec):
             st.session_state["oauth_error"] = (
@@ -1895,7 +1897,7 @@ def render_auth_page() -> None:
             "</svg>"
         )
         render_html(
-            f'<a class="google-oauth-btn" href="{html.escape(google_url)}" target="_self">{google_svg}<span>Continue with Google</span></a>'
+            f'<a class="google-oauth-btn" href="{html.escape(google_url)}" target="_top">{google_svg}<span>Continue with Google</span></a>'
         )
     else:
         st.button("Continue with Google (Configure in .streamlit/secrets.toml)", key="google_unconfigured_btn", disabled=True, width="stretch")

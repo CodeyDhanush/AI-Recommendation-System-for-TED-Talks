@@ -109,6 +109,11 @@ def inject_pro_theme_css() -> None:
 
         .stApp {
             background-color: var(--bg-black);
+            overflow-x: hidden !important;
+        }
+
+        section[data-testid="stMain"] {
+            overflow-x: hidden !important;
         }
 
         section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
@@ -1153,12 +1158,191 @@ def inject_pro_theme_css() -> None:
             text-transform: uppercase;
             letter-spacing: 0.08em;
         }
+        .yt-row-card {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .yt-row-thumb {
+            position: relative;
+            width: 246px;
+            min-width: 246px;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #141414;
+            border: 1px solid #232323;
+            transition: border-color 0.2s ease;
+        }
         .auth-or-divider::before,
         .auth-or-divider::after {
             content: "";
             flex: 1;
             height: 1px;
             background: #262626;
+        }
+
+        /* ---------------- Mobile / Android Responsive Layout (<= 767px) ---------------- */
+        @media (max-width: 767px) {
+            section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+            .block-container {
+                padding: 0.75rem 0.9rem 2.5rem 0.9rem !important;
+            }
+            div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) > div:has(> header[data-testid="stHeader"]) {
+                padding-top: 106px !important;
+            }
+            section[data-testid="stSidebar"] {
+                margin-top: 106px !important;
+                height: calc(100dvh - 106px) !important;
+                width: 82vw !important;
+                max-width: 310px !important;
+            }
+            [data-testid="stExpandSidebarButton"],
+            div[data-testid="stSidebarCollapseButton"] {
+                top: 10px !important;
+                left: 12px !important;
+            }
+            div.st-key-yt_topbar {
+                height: auto !important;
+                min-height: 98px !important;
+                padding: 8px 12px 10px 12px !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] {
+                flex-wrap: wrap !important;
+                row-gap: 8px !important;
+                align-items: center !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
+                order: 1 !important;
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(4) {
+                display: none !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(5) {
+                order: 2 !important;
+                flex: 0 0 36px !important;
+                width: 36px !important;
+                min-width: 36px !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(6) {
+                order: 3 !important;
+                flex: 0 0 42px !important;
+                width: 42px !important;
+                min-width: 42px !important;
+                padding-left: 6px !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
+                order: 4 !important;
+                flex: 1 1 calc(100% - 52px) !important;
+                width: calc(100% - 52px) !important;
+                max-width: none !important;
+                min-width: 0 !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(3) {
+                order: 5 !important;
+                flex: 0 0 52px !important;
+                width: 52px !important;
+                min-width: 52px !important;
+            }
+            .topbar-brand {
+                height: 36px !important;
+                padding-left: 42px !important;
+                font-size: 1.12rem !important;
+            }
+            div.st-key-search_query div[data-baseweb="input"],
+            div.st-key-search_query div[data-baseweb="base-input"],
+            div.st-key-search_query input {
+                height: 38px !important;
+                min-height: 38px !important;
+                font-size: 0.9rem !important;
+            }
+            section[data-testid="stMain"] div.st-key-top_search_btn .stButton > button,
+            div.st-key-top_search_btn button {
+                width: 52px !important;
+                min-width: 52px !important;
+                max-width: 52px !important;
+                height: 38px !important;
+                min-height: 38px !important;
+            }
+            section[data-testid="stMain"] div.st-key-top_back_btn .stButton > button,
+            section[data-testid="stMain"] div.st-key-top_fwd_btn .stButton > button,
+            div.st-key-top_back_btn button,
+            div.st-key-top_fwd_btn button {
+                width: 34px !important;
+                min-width: 34px !important;
+                max-width: 34px !important;
+                height: 34px !important;
+                min-height: 34px !important;
+            }
+            div.st-key-yt_category_bar div[data-testid="stHorizontalBlock"] {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                gap: 8px !important;
+                padding-bottom: 6px !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+            }
+            div.st-key-yt_category_bar div[data-testid="stHorizontalBlock"]::-webkit-scrollbar {
+                display: none !important;
+            }
+            div.st-key-yt_category_bar div[data-testid="stHorizontalBlock"] > div {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                min-width: fit-content !important;
+            }
+            div.st-key-yt_category_bar .stButton > button {
+                width: auto !important;
+                padding: 0.36rem 0.9rem !important;
+                min-height: 34px !important;
+                white-space: nowrap !important;
+            }
+            .yt-row-card {
+                flex-direction: column !important;
+                gap: 10px !important;
+            }
+            .yt-row-thumb {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+            .yt-upnext-thumb {
+                width: 124px !important;
+                min-width: 124px !important;
+            }
+            .yt-watch-title {
+                font-size: 1.15rem !important;
+            }
+            .yt-channel-bar {
+                flex-wrap: wrap !important;
+            }
+            .page-heading-title {
+                font-size: 1.22rem !important;
+            }
+            .account-stat-box {
+                padding: 12px 10px !important;
+            }
+            .account-stat-val {
+                font-size: 1.5rem !important;
+            }
+            section[data-testid="stMain"] .stButton > button,
+            .main .stButton > button {
+                white-space: normal !important;
+            }
+        }
+        @media (max-width: 400px) {
+            .yt-upnext-card {
+                flex-direction: column !important;
+            }
+            .yt-upnext-thumb {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
         }
         </style>
         """
@@ -2192,8 +2376,7 @@ def render_horizontal_video_row(
         else:
             top_badge = ""
         thumb_part = (
-            f'<div class="yt-row-thumb" style="position:relative; width:246px; min-width:246px; aspect-ratio:16/9; '
-            f'border-radius:10px; overflow:hidden; background:#141414; border:1px solid #232323; transition:border-color 0.2s ease;">'
+            f'<div class="yt-row-thumb">'
             f'<img class="yt-thumb-img" src="{html.escape(photo)}" alt="{html.escape(title)}" loading="lazy" referrerpolicy="no-referrer" '
             f'onerror="this.onerror=null; this.style.display=\'none\'; if(this.nextElementSibling) this.nextElementSibling.style.display=\'flex\';" '
             f'style="width:100%; height:100%; object-fit:cover; display:block;" />'
@@ -2207,7 +2390,7 @@ def render_horizontal_video_row(
     render_html(
         f"""
         <a class="yt-row-link" href="{html.escape(watch_href)}" target="_self">
-            <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:10px;">
+            <div class="yt-row-card">
                 {thumb_part}
                 <div style="flex:1; min-width:0;">
                     <div class="yt-row-title" style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; font-weight:700; color:#FFFFFF; line-height:1.3; margin-bottom:4px;">
@@ -2291,6 +2474,12 @@ if not is_auth:
             padding-top: 3.2rem !important;
             padding-bottom: 4rem !important;
             margin: 0 auto !important;
+        }
+        @media (max-width: 767px) {
+            section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+            .block-container {
+                padding: 1.25rem 1rem 3rem 1rem !important;
+            }
         }
         </style>
         """,
@@ -2631,18 +2820,19 @@ elif active_page == "Home":
         "Culture": 0.9,
         "Society": 0.9,
     }
-    chip_cols = st.columns([chip_weights_map.get(c, 1.0) for c in CATEGORIES], gap="small")
-    for idx_cat, cat_name in enumerate(CATEGORIES):
-        with chip_cols[idx_cat]:
-            short_lbl = "AI" if cat_name == "Artificial Intelligence" else cat_name
-            st.button(
-                short_lbl,
-                key=f"home_chip_{idx_cat}",
-                type="primary" if category_choice == cat_name else "secondary",
-                width="stretch",
-                on_click=set_category,
-                args=(cat_name, False),
-            )
+    with st.container(key="yt_category_bar"):
+        chip_cols = st.columns([chip_weights_map.get(c, 1.0) for c in CATEGORIES], gap="small")
+        for idx_cat, cat_name in enumerate(CATEGORIES):
+            with chip_cols[idx_cat]:
+                short_lbl = "AI" if cat_name == "Artificial Intelligence" else cat_name
+                st.button(
+                    short_lbl,
+                    key=f"home_chip_{idx_cat}",
+                    type="primary" if category_choice == cat_name else "secondary",
+                    width="stretch",
+                    on_click=set_category,
+                    args=(cat_name, False),
+                )
 
     # Automatic personalized row on Home once user has viewed or saved talks
     profile_seeds = list(dict.fromkeys(st.session_state["history"][:5] + st.session_state["saved_talks"][:5]))

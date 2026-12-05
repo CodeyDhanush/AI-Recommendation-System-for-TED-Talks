@@ -1218,16 +1218,162 @@ def inject_pro_theme_css() -> None:
             background: #262626;
         }
         @media (min-width: 768px) {
-            div.st-key-yt_mobile_search_panel {
+            div.st-key-yt_mobile_search_screen {
                 display: none !important;
             }
+        }
+        div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) header[data-testid="stHeader"],
+        div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) section[data-testid="stSidebar"] {
+            display: none !important;
+        }
+        div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) > div:has(> header[data-testid="stHeader"]) {
+            padding-top: 0 !important;
+        }
+        div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) section[data-testid="stMain"] {
+            top: 0 !important;
+            height: 100dvh !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 8px !important;
+            align-items: center !important;
+            padding-bottom: 10px !important;
+            border-bottom: 1px solid #1E1E1E !important;
+            margin-bottom: 6px !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
+            flex: 0 0 38px !important;
+            width: 38px !important;
+            min-width: 38px !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(3) {
+            flex: 0 0 42px !important;
+            width: 42px !important;
+            min-width: 42px !important;
+        }
+        section[data-testid="stMain"] div.st-key-mob_search_back_btn .stButton > button,
+        div.st-key-mob_search_back_btn button {
+            width: 38px !important;
+            min-width: 38px !important;
+            max-width: 38px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            background-color: transparent !important;
+            border: none !important;
+            font-size: 0 !important;
+            color: transparent !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 20px 20px !important;
+        }
+        div.st-key-mob_search_back_btn button *,
+        div.st-key-mob_search_submit_btn button * {
+            display: none !important;
+        }
+        section[data-testid="stMain"] div.st-key-mob_search_submit_btn .stButton > button,
+        div.st-key-mob_search_submit_btn button {
+            width: 40px !important;
+            min-width: 40px !important;
+            max-width: 40px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            background-color: #222222 !important;
+            border: 1px solid #333333 !important;
+            font-size: 0 !important;
+            color: transparent !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 18px 18px !important;
+        }
+        div.st-key-mobile_search_input label[data-testid="stWidgetLabel"],
+        div.st-key-mobile_search_input div[data-testid="InputInstructions"] {
+            display: none !important;
+        }
+        div.st-key-mobile_search_input div[data-baseweb="input"],
+        div.st-key-mobile_search_input div[data-baseweb="base-input"] {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        div.st-key-mobile_search_input input {
+            background-color: #222222 !important;
+            border: 1px solid #303030 !important;
+            border-radius: 999px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 0 16px !important;
+            font-size: 0.94rem !important;
+            color: #FFFFFF !important;
+        }
+        div[class*="st-key-yt_mob_hist_row_"] div[data-testid="stHorizontalBlock"] {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            margin: 0 !important;
+        }
+        div[class*="st-key-yt_mob_hist_row_"] div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+        }
+        div[class*="st-key-yt_mob_hist_row_"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
+            flex: 0 0 84px !important;
+            width: 84px !important;
+            min-width: 84px !important;
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+        }
+        div[class*="st-key-yt_mob_hist_row_"] .stButton > button {
+            justify-content: flex-start !important;
+            text-align: left !important;
+            background-color: transparent !important;
+            border: none !important;
+            border-radius: 8px !important;
+            padding: 0.55rem 0.4rem !important;
+            font-size: 0.95rem !important;
+            font-weight: 500 !important;
+            color: #F1F1F1 !important;
+            min-height: 44px !important;
+        }
+        div[class*="st-key-yt_mob_hist_row_"] .stButton > button:hover {
+            background-color: #161616 !important;
+        }
+        .yt-mob-hist-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            width: 100%;
+        }
+        .yt-mob-hist-thumb {
+            width: 50px;
+            height: 29px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: #181818;
+            flex-shrink: 0;
         }
 
         /* ---------------- Mobile / Android Responsive Layout (<= 767px) ---------------- */
         @media (max-width: 767px) {
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             .block-container {
-                padding: 0.45rem 0.9rem 2.5rem 0.9rem !important;
+                padding: 0.8rem 0.9rem 2.5rem 0.9rem !important;
                 max-width: 100% !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) > div:has(> header[data-testid="stHeader"]) {
@@ -1236,6 +1382,14 @@ def inject_pro_theme_css() -> None:
                 max-width: 100vw !important;
                 min-width: 0 !important;
                 padding-top: 60px !important;
+            }
+            div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) section[data-testid="stMain"] {
+                top: 60px !important;
+                height: calc(100dvh - 60px) !important;
+            }
+            div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+            div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) .block-container {
+                padding: 0.65rem 0.8rem 2rem 0.8rem !important;
             }
             section[data-testid="stSidebar"][data-collapsed="true"] {
                 display: none !important;
@@ -1322,66 +1476,6 @@ def inject_pro_theme_css() -> None:
                 max-width: 34px !important;
                 height: 34px !important;
                 min-height: 34px !important;
-            }
-            div.st-key-yt_mobile_search_panel {
-                background-color: #111111 !important;
-                border: 1px solid #262626 !important;
-                border-radius: 14px !important;
-                padding: 12px 12px 10px 12px !important;
-                margin-bottom: 12px !important;
-            }
-            div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] {
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                gap: 6px !important;
-                align-items: center !important;
-            }
-            div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
-                flex: 1 1 auto !important;
-                width: auto !important;
-                min-width: 0 !important;
-            }
-            div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
-                flex: 0 0 74px !important;
-                width: 74px !important;
-                min-width: 74px !important;
-            }
-            div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(3) {
-                flex: 0 0 40px !important;
-                width: 40px !important;
-                min-width: 40px !important;
-            }
-            div.st-key-mobile_search_input input {
-                background-color: #1A1A1A !important;
-                border: 1px solid #333333 !important;
-                border-radius: 999px !important;
-                height: 38px !important;
-                min-height: 38px !important;
-                padding: 0 14px !important;
-                font-size: 0.9rem !important;
-            }
-            div.st-key-yt_mob_hist_head div[data-testid="stHorizontalBlock"] {
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                align-items: center !important;
-                justify-content: space-between !important;
-            }
-            div.st-key-yt_mob_hist_head div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
-                flex: 1 1 auto !important;
-                min-width: 0 !important;
-            }
-            div.st-key-yt_mob_hist_head div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
-                flex: 0 0 auto !important;
-                width: auto !important;
-            }
-            div.st-key-yt_mob_hist_list .stButton > button {
-                justify-content: flex-start !important;
-                text-align: left !important;
-                background-color: #161616 !important;
-                border-color: #242424 !important;
-                border-radius: 10px !important;
-                padding: 0.45rem 0.75rem !important;
-                font-size: 0.85rem !important;
             }
             div.st-key-yt_category_bar div[data-testid="stHorizontalBlock"] {
                 display: flex !important;
@@ -2834,6 +2928,104 @@ nav_stack_cur = st.session_state.get("nav_stack", [])
 can_back = nav_idx_cur > 0
 can_forward = 0 <= nav_idx_cur < len(nav_stack_cur) - 1
 
+def render_mobile_search_screen(
+    engine: TEDTalkRecommender,
+    talks_df: pd.DataFrame,
+    show_thumbnails: bool = True,
+) -> None:
+    """Render a full-screen YouTube-style mobile search page with search history."""
+    with st.container(key="yt_mobile_search_screen"):
+        with st.container(key="yt_mob_search_row"):
+            ms_back, ms_inp, ms_go = st.columns([0.5, 4.0, 0.55], gap="small")
+            with ms_back:
+                st.button(
+                    "Back",
+                    key="mob_search_back_btn",
+                    type="secondary",
+                    help="Back",
+                    on_click=toggle_mobile_search,
+                )
+            with ms_inp:
+                st.text_input(
+                    "Search TEDTalks",
+                    key="mobile_search_input",
+                    placeholder="Search TEDTalks",
+                    label_visibility="collapsed",
+                    on_change=trigger_mobile_search,
+                )
+            with ms_go:
+                st.button(
+                    "Search",
+                    key="mob_search_submit_btn",
+                    type="secondary",
+                    help="Search",
+                    on_click=trigger_mobile_search,
+                )
+
+        mob_hist = list(st.session_state.get("search_history", []))
+        has_user_hist = bool(mob_hist)
+        display_queries = mob_hist if has_user_hist else [
+            "Artificial Intelligence",
+            "Climate Change",
+            "Leadership",
+            "Psychology",
+            "Creativity",
+            "Space Exploration",
+        ]
+
+        header_lbl = "Recent searches" if has_user_hist else "Suggested searches"
+        render_html(
+            f'<div style="font-size:0.78rem; font-weight:700; color:#8E8E8E; letter-spacing:0.04em; padding:6px 4px 4px 4px;">{html.escape(header_lbl)}</div>'
+        )
+
+        arrow_svg = (
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E8E" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<line x1="17" y1="17" x2="7" y2="7"/><polyline points="7 17 7 7 17 7"/></svg>'
+        )
+        prefix_icon = "↺" if has_user_hist else "🔍"
+        for h_i, h_q in enumerate(display_queries[:12]):
+            thumb_html = ""
+            if show_thumbnails:
+                try:
+                    top_hits = cached_search_talks(engine, h_q)[:1]
+                    if top_hits:
+                        photo_url = safe_text(talks_df.iloc[top_hits[0][0]]["url__photo__talk"], "")
+                        if photo_url.startswith("http"):
+                            thumb_html = f'<img class="yt-mob-hist-thumb" src="{html.escape(photo_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" />'
+                except Exception:
+                    thumb_html = ""
+
+            with st.container(key=f"yt_mob_hist_row_{h_i}"):
+                col_txt, col_meta = st.columns([4.0, 1.0], gap="small")
+                with col_txt:
+                    st.button(
+                        f"{prefix_icon}   {h_q}",
+                        key=f"mob_hist_item_{h_i}",
+                        type="secondary",
+                        width="stretch",
+                        on_click=run_history_search,
+                        args=(h_q,),
+                    )
+                with col_meta:
+                    render_html(f'<div class="yt-mob-hist-right">{thumb_html}{arrow_svg}</div>')
+
+        if has_user_hist:
+            render_html('<div style="height:8px;"></div>')
+            st.button(
+                "Clear search history",
+                key="mob_search_clear_hist",
+                type="secondary",
+                width="stretch",
+                on_click=clear_search_history,
+            )
+
+
+if st.session_state.get("mobile_search_open"):
+    render_mobile_search_screen(engine, talks_df, show_thumbnails=show_thumbnails)
+    st.stop()
+
+
 with st.container(key="yt_topbar"):
     _top_sp_l, top_search_col, top_go_col, _top_sp_r, top_mob_search_col, top_back_col, top_fwd_col = st.columns(
         [1.1, 3.6, 0.45, 0.75, 0.25, 0.25, 0.25],
@@ -2884,63 +3076,6 @@ with st.container(key="yt_topbar"):
             disabled=not can_forward,
             on_click=nav_go_forward,
         )
-
-if st.session_state.get("mobile_search_open"):
-    with st.container(key="yt_mobile_search_panel"):
-        with st.container(key="yt_mob_search_row"):
-            ms_inp, ms_go, ms_cls = st.columns([3.0, 1.0, 0.55], gap="small")
-            with ms_inp:
-                st.text_input(
-                    "Search talks",
-                    key="mobile_search_input",
-                    placeholder="Search talks, speakers, topics...",
-                    label_visibility="collapsed",
-                    on_change=trigger_mobile_search,
-                )
-            with ms_go:
-                st.button(
-                    "Search",
-                    key="mob_search_submit_btn",
-                    type="primary",
-                    width="stretch",
-                    on_click=trigger_mobile_search,
-                )
-            with ms_cls:
-                st.button(
-                    "✕",
-                    key="mob_search_close_btn",
-                    type="secondary",
-                    width="stretch",
-                    on_click=toggle_mobile_search,
-                )
-
-        mob_hist = st.session_state.get("search_history", [])
-        with st.container(key="yt_mob_hist_head"):
-            mh_lbl, mh_clr = st.columns([3.0, 1.0], gap="small")
-            with mh_lbl:
-                render_html('<div style="font-size:0.75rem; font-weight:700; color:#8E8E8E; text-transform:uppercase; letter-spacing:0.06em; padding:4px 2px;">Recent Searches</div>')
-            with mh_clr:
-                if mob_hist:
-                    st.button(
-                        "Clear",
-                        key="mob_search_clear_hist",
-                        type="secondary",
-                        on_click=clear_search_history,
-                    )
-
-        if mob_hist:
-            with st.container(key="yt_mob_hist_list"):
-                for h_i, h_q in enumerate(mob_hist):
-                    st.button(
-                        f"🕒  {h_q}",
-                        key=f"mob_hist_item_{h_i}",
-                        type="secondary",
-                        width="stretch",
-                        on_click=run_history_search,
-                        args=(h_q,),
-                    )
-        else:
-            render_html('<div style="font-size:0.8rem; color:#6E6E6E; padding:4px 2px;">No searched history yet. Try AI, design, or a speaker name.</div>')
 
 mask = np.ones(len(talks_df), dtype=bool)
 filtered_view = talks_df

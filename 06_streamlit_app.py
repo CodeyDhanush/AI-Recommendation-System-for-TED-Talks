@@ -1192,11 +1192,26 @@ def inject_pro_theme_css() -> None:
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) > div:has(> header[data-testid="stHeader"]) {
                 padding-top: 106px !important;
             }
-            section[data-testid="stSidebar"] {
-                margin-top: 106px !important;
+            section[data-testid="stSidebar"][data-collapsed="false"] {
+                position: fixed !important;
+                top: 106px !important;
+                left: 0 !important;
+                margin-top: 0 !important;
                 height: calc(100dvh - 106px) !important;
                 width: 82vw !important;
                 max-width: 310px !important;
+            }
+            section[data-testid="stSidebar"][data-collapsed="true"] {
+                margin-top: 106px !important;
+                height: calc(100dvh - 106px) !important;
+                width: 0 !important;
+                min-width: 0 !important;
+                max-width: 0 !important;
+                overflow: hidden !important;
+            }
+            section[data-testid="stMain"] {
+                width: 100% !important;
+                max-width: 100vw !important;
             }
             [data-testid="stExpandSidebarButton"],
             div[data-testid="stSidebarCollapseButton"] {

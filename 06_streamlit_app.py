@@ -1373,7 +1373,7 @@ def inject_pro_theme_css() -> None:
         @media (max-width: 767px) {
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             .block-container {
-                padding: 0.9rem 0.9rem 2.5rem 0.9rem !important;
+                padding: 1.65rem 0.9rem 2.5rem 0.9rem !important;
                 max-width: 100% !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) > div:has(> header[data-testid="stHeader"]) {
@@ -1387,11 +1387,11 @@ def inject_pro_theme_css() -> None:
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) section[data-testid="stMain"] {
                 position: absolute !important;
-                top: 61px !important;
+                top: 62px !important;
                 left: 0 !important;
                 right: 0 !important;
                 bottom: 0 !important;
-                height: calc(100dvh - 61px) !important;
+                height: calc(100dvh - 62px) !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_mobile_search_screen) .block-container {

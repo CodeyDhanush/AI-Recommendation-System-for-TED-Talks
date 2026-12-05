@@ -61,6 +61,10 @@ cover/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Flask stuff:
 instance/
@@ -219,7 +223,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Large datasets - keep locally
+# Large datasets - keep locally (slim data/ted_talks_app.csv.gz is tracked for cloud deploy)
 data/TED_Talk.csv
 data/ted_talks_features.csv
 data/ted_talks_raw.csv

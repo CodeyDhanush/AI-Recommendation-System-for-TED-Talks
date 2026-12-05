@@ -11,6 +11,8 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from recommender import (
+    APP_DATA_COLUMNS,
+    APP_DATA_PATH,
     DATA_DIR,
     FEATURES_PATH,
     MATRIX_PATH,
@@ -45,13 +47,15 @@ def main() -> None:
     if df.empty:
         raise ValueError("No non-empty combined_text rows.")
 
-    min_df_val = 2 if len(df) >= 20 else 1
     vectorizer = make_tfidf_vectorizer(len(df))
     matrix = vectorizer.fit_transform(df["combined_text"])
+    min_df_val = vectorizer.min_df
 
     joblib.dump(vectorizer, VECTORIZER_PATH)
     save_npz(MATRIX_PATH, matrix)
     df.to_csv(FEATURES_PATH, index=False, encoding="utf-8")
+    app_cols = [c for c in APP_DATA_COLUMNS if c in df.columns]
+    df[app_cols].to_csv(APP_DATA_PATH, index=False, compression="gzip", encoding="utf-8")
 
     density = matrix.nnz / (matrix.shape[0] * matrix.shape[1]) * 100
     (REPORTS_DIR / "feature_engineering_report.md").write_text(

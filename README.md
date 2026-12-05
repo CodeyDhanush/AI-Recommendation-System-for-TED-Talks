@@ -1,47 +1,84 @@
-# Personalized TED Talks Recommendation System
+# Personalized TED Talks AI Recommendation Platform (Live MVP)
 
-Streamlit application and reproducible Python pipeline for discovering TED talks using TF-IDF content similarity, TED-curated related-talk links, and an optional session watchlist profile.
+A modern, production-ready Streamlit application and reproducible data science pipeline for discovering TED talks using TF-IDF content similarity, TED-curated related-talk link boosting, a YouTube-style cinema interface, and **database-backed user authentication** with persistent watchlists and watch history.
 
-## What personalization means here
+---
 
-The supplied catalog has no per-user ratings, clicks, or watch history. Therefore this project cannot train a user-item collaborative-filtering model or claim learned audience preferences. It provides content-based personalization from a talk the user selects or the talks they save during the current session. The recommendation engine can also boost TED's own `related_talks` links as a curated hybrid signal. This is not user-behavior collaborative filtering.
+## Key Features
 
-## Setup
+1. **User Authentication & Account Management (`auth.py`)**:
+   - **User Sign In**: Authenticate via username or email with PBKDF2-HMAC-SHA256 salted password hashing.
+   - **Account Creation**: Full sign-up validation (unique username, email format, minimum password length).
+   - **Instant Demo Access**: 1-click **"⚡ Sign In with Demo Account"** (`demo_user` / `password123`) for evaluators and recruiters.
+   - **Guest Explorer Mode**: Unauthenticated visitors can freely browse, search, and watch talks. Guest playlists automatically merge upon signing in.
+   - **Persistent Watch Later**: Saved talks are stored permanently in an embedded SQLite database (`data/users.db`) across browser reloads and devices.
+   - **User Profile & Stats**: Track total saved talks, watched history, and membership details from the **"My Profile & Stats"** page.
+
+2. **Personalized Discovery & Recommendation Engine (`recommender.py`)**:
+   - **TF-IDF Vector Space Model**: 10,000 unigram/bigram features with sublinear term-frequency scaling.
+   - **Curated Hybrid Signal**: Combines cosine content similarity with TED's editorial `related_talks` connections.
+   - **Session & Account Taste Profile**: Automatically derives personalized recommendations on the Home feed using a centroid of the user's saved and watched talks.
+   - **Shared Theme Keywords**: Extracts salient common terms directly from sparse TF-IDF vectors to explain why talks are recommended.
+
+3. **YouTube Cinema Interface (`06_streamlit_app.py`)**:
+   - Dark cinema styling (Deep Charcoal `#080808`, TED Crimson `#E50914`, Pure White `#FFFFFF`).
+   - Dedicated views: Home Feed, Trending Talks, Watch & Up Next split view, Watch Later playlist, Full Catalog table, Search Results, and My Profile.
+   - Topic chips, duration filters, view count thresholds, year ranges, and live keyword search.
+
+---
+
+## Setup & Quick Start
 
 Use Python 3.10 or newer. From the project root:
 
 ```bash
+# 1. Create and activate a virtual environment
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+# On Windows:
+.venv\Scripts\activate
+# On macOS/Linux:
+source .venv/bin/activate
 
-Place the source dataset at `data/TED_Talk.csv`. The dataset is intentionally excluded from Git. Module 2 is `notebooks/Module_2_EDA.ipynb`; run it from the project root (or open it in Jupyter) to produce `data/ted_talks_processed.csv`. The dataset should contain the TED talk metadata and text columns described in `reports/data_collection_report.md`.
+# 2. Install dependencies
+pip install -r requirements.txt
 
-## Run the pipeline
-
-```bash
+# 3. Build model artifacts (if not already generated)
 python 03_feature_engineering.py
-python 04_recommendation_engine.py
-python 05_evaluation.py
+
+# 4. Launch the application
 streamlit run 06_streamlit_app.py
 ```
 
-The feature pipeline creates the aligned metadata CSV, fitted TF-IDF vectorizer, and sparse matrix. Do not replace only one of those artifacts: regenerate them together after changing or reordering the catalog. The recommender uses talk IDs to connect curated related-talk edges when that field exists.
+Open the printed address (default: `http://localhost:8501`) in your web browser.
 
-## Evaluation and limitations
+---
 
-There are no ground-truth user relevance labels in the supplied data. Shared-tag precision/recall are exploratory proxies, and tags are also part of the recommendation text, so those values are not independent evidence of user satisfaction. TED-curated links are editorial relations, not interaction logs. A proper collaborative-filtering evaluation requires real user-item events and a time-aware train/test split. Do not report proxy scores as user satisfaction or production performance.
+## Credentials for Testing
 
-## Project structure
+- **Demo Username**: `demo_user`
+- **Demo Password**: `password123`
+- Or click **"Sign In with Demo Account"** directly on the login portal.
 
-- `notebooks/`: data collection, EDA/preprocessing, and feature engineering workflow.
-- `recommender.py`: shared TF-IDF configuration, `TEDTalkRecommender` engine, sparse keyword extraction, and watchlist centroid recommender.
-- `03_feature_engineering.py`: builds TF-IDF artifacts used by the app.
-- `04_recommendation_engine.py`: CLI interface and re-export of `TEDTalkRecommender`.
-- `05_evaluation.py`: reproducible shared-tag proxy evaluation and non-leaky curated-link retrieval benchmark.
-- `06_streamlit_app.py`: TEDFLIX web app with thumbnails, synced topic filters, hybrid/content toggle, watchlist profile, and catalog explorer.
-- `reports/`: data quality, preprocessing, feature, and evaluation outputs.
+---
 
-The watchlist lives in Streamlit session state and is cleared when that session ends. For deployment, provide the source/processed dataset and the matching model artifacts, then run `streamlit run 06_streamlit_app.py`.
+## Public Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for step-by-step instructions for deploying to:
+- **Streamlit Community Cloud** (free 1-click GitHub deployment)
+- **Hugging Face Spaces**
+- **Docker / Render / Railway VPS**
+
+---
+
+## Project Structure
+
+- `06_streamlit_app.py`: Full YouTube-style web application with user login, account registration, navigation, and recommendations.
+- `auth.py`: Embedded SQLite user management, salted PBKDF2 password hashing, and user watchlist/history persistence.
+- `recommender.py`: Core `TEDTalkRecommender` engine, TF-IDF vectorization, sparse keyword extraction, and watchlist centroid modeling.
+- `03_feature_engineering.py`: Reproducible script building TF-IDF artifacts (`tfidf_matrix.npz`, `tfidf_vectorizer.joblib`).
+- `04_recommendation_engine.py`: CLI testing interface.
+- `05_evaluation.py`: Reproducible evaluation benchmarks and reports.
+- `DEPLOYMENT.md`: Step-by-step public cloud hosting and deployment guide.
+- `reports/`: Data collection, EDA, feature engineering, and evaluation reports.
+- `models/`: Fitted vectorizer and sparse matrix artifacts.
+- `data/`: Processed TED talk catalog and SQLite user database (`users.db`).

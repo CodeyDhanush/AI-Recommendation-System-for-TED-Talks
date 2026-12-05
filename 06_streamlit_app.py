@@ -553,9 +553,19 @@ def inject_pro_theme_css() -> None:
         div.st-key-search_query div[data-testid="stTextInput"] {
             width: 100% !important;
         }
-        div.st-key-search_query label[data-testid="stWidgetLabel"],
-        div.st-key-search_query div[data-testid="InputInstructions"] {
+        div.st-key-search_query [data-testid="stWidgetLabel"],
+        div.st-key-search_query [data-testid="InputInstructions"] {
             display: none !important;
+        }
+        div.st-key-search_query div[data-testid="stTextInput"] {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            max-height: 40px !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
         div.st-key-search_query div[data-testid="stTextInputRootElement"],
         div.st-key-search_query div[data-baseweb="input"],
@@ -1303,6 +1313,8 @@ def inject_pro_theme_css() -> None:
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.element-container,
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stElementContainer,
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton,
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTooltipHoverTarget"],
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="tooltipHoverTarget"],
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTextInput"] {
             margin: 0 !important;
             padding: 0 !important;
@@ -1312,6 +1324,7 @@ def inject_pro_theme_css() -> None:
             min-height: 38px !important;
             max-height: 38px !important;
             display: flex !important;
+            flex-direction: row !important;
             align-items: center !important;
         }
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
@@ -1403,8 +1416,8 @@ def inject_pro_theme_css() -> None:
             background-position: center !important;
             background-size: 18px 18px !important;
         }
-        div.st-key-mobile_search_input label[data-testid="stWidgetLabel"],
-        div.st-key-mobile_search_input div[data-testid="InputInstructions"] {
+        div.st-key-mobile_search_input [data-testid="stWidgetLabel"],
+        div.st-key-mobile_search_input [data-testid="InputInstructions"] {
             display: none !important;
         }
         div.st-key-mobile_search_input div[data-testid="stTextInputRootElement"],

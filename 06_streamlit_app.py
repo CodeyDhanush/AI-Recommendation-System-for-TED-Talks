@@ -2164,6 +2164,20 @@ def _apply_nav_snap(snap: tuple) -> None:
     st.session_state["home_pg_jump"] = pg
 
 
+def _purge_search_from_nav_stack() -> None:
+    """Remove Search snapshots and cleared search text so Back/Forward cannot restore them."""
+    stack = list(st.session_state.get("nav_stack", []))
+    cleaned: list[tuple] = []
+    for page, sel, cat, _q, pg in stack:
+        if page == "Search":
+            continue
+        item = (page, sel, cat, "", pg)
+        if not cleaned or cleaned[-1] != item:
+            cleaned.append(item)
+    st.session_state["nav_stack"] = cleaned
+    st.session_state["nav_idx"] = len(cleaned) - 1 if cleaned else -1
+
+
 def record_nav_step() -> None:
     if st.session_state.pop("_nav_jumping", False):
         return
@@ -2286,6 +2300,11 @@ def run_history_search(query_text: str) -> None:
 def clear_mobile_search_input() -> None:
     st.session_state["mobile_search_input"] = ""
     st.session_state["search_query"] = ""
+    st.session_state["search_page"] = 1
+    if st.session_state.get("active_page") == "Search":
+        st.session_state["active_page"] = "Home"
+    _purge_search_from_nav_stack()
+    sync_query_params()
 
 
 def clear_search_history() -> None:
@@ -2298,6 +2317,7 @@ def clear_search() -> None:
     st.session_state["search_page"] = 1
     if st.session_state.get("active_page") == "Search":
         st.session_state["active_page"] = "Home"
+    _purge_search_from_nav_stack()
     sync_query_params()
 
 

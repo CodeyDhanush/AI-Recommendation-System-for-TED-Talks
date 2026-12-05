@@ -558,9 +558,8 @@ def inject_pro_theme_css() -> None:
             display: none !important;
         }
         div.st-key-search_query div[data-testid="stTextInput"] {
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
+            display: block !important;
+            width: 100% !important;
             height: 40px !important;
             min-height: 40px !important;
             max-height: 40px !important;
@@ -1312,10 +1311,10 @@ def inject_pro_theme_css() -> None:
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stLayoutWrapper"],
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.element-container,
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stElementContainer,
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stButton"],
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div.stButton,
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTooltipHoverTarget"],
-        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="tooltipHoverTarget"],
-        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTextInput"] {
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="tooltipHoverTarget"] {
             margin: 0 !important;
             padding: 0 !important;
             gap: 0 !important;
@@ -1326,6 +1325,16 @@ def inject_pro_theme_css() -> None:
             display: flex !important;
             flex-direction: row !important;
             align-items: center !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] div[data-testid="stTextInput"] {
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0 !important;
+            width: 100% !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            max-height: 38px !important;
+            display: block !important;
         }
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
             flex: 0 0 38px !important;

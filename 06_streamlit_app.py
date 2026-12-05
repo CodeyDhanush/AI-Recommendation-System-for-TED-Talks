@@ -1175,6 +1175,9 @@ def inject_pro_theme_css() -> None:
             border: 1px solid #232323;
             transition: border-color 0.2s ease;
         }
+        .yt-mobile-bottom-nav {
+            display: none;
+        }
         .auth-or-divider::before,
         .auth-or-divider::after {
             content: "";
@@ -1187,101 +1190,110 @@ def inject_pro_theme_css() -> None:
         @media (max-width: 767px) {
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             .block-container {
-                padding: 0.75rem 0.9rem 2.5rem 0.9rem !important;
+                padding: 0.45rem 0.9rem 5.4rem 0.9rem !important;
+                max-width: 100% !important;
             }
             div[data-testid="stAppViewContainer"]:has(div.st-key-yt_topbar) > div:has(> header[data-testid="stHeader"]) {
-                padding-top: 106px !important;
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                min-width: 0 !important;
+                padding-top: 96px !important;
+            }
+            section[data-testid="stSidebar"][data-collapsed="true"] {
+                display: none !important;
             }
             section[data-testid="stSidebar"][data-collapsed="false"] {
                 position: fixed !important;
-                top: 106px !important;
+                top: 96px !important;
                 left: 0 !important;
                 margin-top: 0 !important;
-                height: calc(100dvh - 106px) !important;
+                height: calc(100dvh - 154px) !important;
                 width: 82vw !important;
                 max-width: 310px !important;
-            }
-            section[data-testid="stSidebar"][data-collapsed="true"] {
-                margin-top: 106px !important;
-                height: calc(100dvh - 106px) !important;
-                width: 0 !important;
-                min-width: 0 !important;
-                max-width: 0 !important;
-                overflow: hidden !important;
+                z-index: 1000004 !important;
+                box-shadow: 8px 0 32px rgba(0, 0, 0, 0.85) !important;
             }
             section[data-testid="stMain"] {
                 width: 100% !important;
                 max-width: 100vw !important;
+                min-width: 0 !important;
             }
             [data-testid="stExpandSidebarButton"],
             div[data-testid="stSidebarCollapseButton"] {
-                top: 10px !important;
+                top: 9px !important;
                 left: 12px !important;
             }
             div.st-key-yt_topbar {
                 height: auto !important;
-                min-height: 98px !important;
-                padding: 8px 12px 10px 12px !important;
+                min-height: 92px !important;
+                padding: 6px 12px 8px 12px !important;
             }
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] {
                 flex-wrap: wrap !important;
-                row-gap: 8px !important;
+                row-gap: 6px !important;
                 align-items: center !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(1),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(1) {
                 order: 1 !important;
                 flex: 1 1 auto !important;
                 width: auto !important;
                 min-width: 0 !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(4) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(4),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(4) {
                 display: none !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(5) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(5),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(5) {
                 order: 2 !important;
-                flex: 0 0 36px !important;
-                width: 36px !important;
-                min-width: 36px !important;
+                flex: 0 0 34px !important;
+                width: 34px !important;
+                min-width: 34px !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(6) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(6),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(6) {
                 order: 3 !important;
-                flex: 0 0 42px !important;
-                width: 42px !important;
-                min-width: 42px !important;
+                flex: 0 0 40px !important;
+                width: 40px !important;
+                min-width: 40px !important;
                 padding-left: 6px !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(2),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(2) {
                 order: 4 !important;
-                flex: 1 1 calc(100% - 52px) !important;
-                width: calc(100% - 52px) !important;
+                flex: 1 1 calc(100% - 50px) !important;
+                width: calc(100% - 50px) !important;
                 max-width: none !important;
                 min-width: 0 !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(3) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(3),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(3) {
                 order: 5 !important;
-                flex: 0 0 52px !important;
-                width: 52px !important;
-                min-width: 52px !important;
+                flex: 0 0 50px !important;
+                width: 50px !important;
+                min-width: 50px !important;
             }
             .topbar-brand {
                 height: 36px !important;
                 padding-left: 42px !important;
-                font-size: 1.12rem !important;
+                font-size: 1.15rem !important;
             }
             div.st-key-search_query div[data-baseweb="input"],
             div.st-key-search_query div[data-baseweb="base-input"],
             div.st-key-search_query input {
-                height: 38px !important;
-                min-height: 38px !important;
+                height: 36px !important;
+                min-height: 36px !important;
                 font-size: 0.9rem !important;
             }
             section[data-testid="stMain"] div.st-key-top_search_btn .stButton > button,
             div.st-key-top_search_btn button {
-                width: 52px !important;
-                min-width: 52px !important;
-                max-width: 52px !important;
-                height: 38px !important;
-                min-height: 38px !important;
+                width: 50px !important;
+                min-width: 50px !important;
+                max-width: 50px !important;
+                height: 36px !important;
+                min-height: 36px !important;
             }
             section[data-testid="stMain"] div.st-key-top_back_btn .stButton > button,
             section[data-testid="stMain"] div.st-key-top_fwd_btn .stButton > button,
@@ -1300,7 +1312,7 @@ def inject_pro_theme_css() -> None:
                 overflow-x: auto !important;
                 overflow-y: hidden !important;
                 gap: 8px !important;
-                padding-bottom: 6px !important;
+                padding: 2px 0 8px 0 !important;
                 -webkit-overflow-scrolling: touch !important;
                 scrollbar-width: none !important;
             }
@@ -1314,17 +1326,70 @@ def inject_pro_theme_css() -> None:
             }
             div.st-key-yt_category_bar .stButton > button {
                 width: auto !important;
-                padding: 0.36rem 0.9rem !important;
+                padding: 0.34rem 0.88rem !important;
                 min-height: 34px !important;
+                border-radius: 10px !important;
+                font-size: 0.84rem !important;
                 white-space: nowrap !important;
+            }
+            div[class*="st-key-yt_grid_"] .yt-card {
+                margin-bottom: 18px !important;
+            }
+            div[class*="st-key-yt_grid_"] .yt-thumb-box,
+            .yt-player-stage {
+                width: calc(100% + 1.8rem) !important;
+                margin-left: -0.9rem !important;
+                margin-right: -0.9rem !important;
+                border-radius: 0 !important;
+                border-left: none !important;
+                border-right: none !important;
+            }
+            div[class*="st-key-yt_grid_"] .yt-video-title {
+                min-height: 0 !important;
+                font-size: 0.97rem !important;
+                line-height: 1.32 !important;
+            }
+            div[class*="st-key-yt_grid_"] div.stButton {
+                display: none !important;
+            }
+            div.st-key-yt_watch_actions div[data-testid="stHorizontalBlock"] {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+            div.st-key-yt_watch_actions div[data-testid="stHorizontalBlock"] > div:nth-child(1) {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 100% !important;
+            }
+            div.st-key-yt_watch_actions div[data-testid="stHorizontalBlock"] > div:nth-child(n+2) {
+                flex: 1 1 0% !important;
+                width: auto !important;
+                min-width: 0 !important;
+            }
+            div.st-key-yt_home_pagination div[data-testid="stHorizontalBlock"] {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 6px !important;
+                align-items: center !important;
+            }
+            div.st-key-yt_home_pagination div[data-testid="stHorizontalBlock"] > div {
+                flex: 1 1 30% !important;
+                width: auto !important;
+                min-width: 72px !important;
             }
             .yt-row-card {
                 flex-direction: column !important;
                 gap: 10px !important;
             }
             .yt-row-thumb {
-                width: 100% !important;
+                width: calc(100% + 1.8rem) !important;
                 min-width: 0 !important;
+                margin-left: -0.9rem !important;
+                margin-right: -0.9rem !important;
+                border-radius: 0 !important;
+                border-left: none !important;
+                border-right: none !important;
             }
             .yt-upnext-thumb {
                 width: 124px !important;
@@ -1348,6 +1413,55 @@ def inject_pro_theme_css() -> None:
             section[data-testid="stMain"] .stButton > button,
             .main .stButton > button {
                 white-space: normal !important;
+            }
+            .yt-mobile-bottom-nav {
+                display: flex !important;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                height: 58px !important;
+                background-color: #080808 !important;
+                border-top: 1px solid #1E1E1E !important;
+                z-index: 1000002 !important;
+                justify-content: space-around !important;
+                align-items: center !important;
+                padding: 4px 4px env(safe-area-inset-bottom, 4px) 4px !important;
+                box-sizing: border-box !important;
+            }
+            .yt-mobile-nav-item {
+                flex: 1 1 0% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 3px !important;
+                text-decoration: none !important;
+                color: #8E8E8E !important;
+                font-size: 0.66rem !important;
+                font-weight: 500 !important;
+                line-height: 1.1 !important;
+                position: relative !important;
+                padding: 4px 2px !important;
+            }
+            .yt-mobile-nav-item.active {
+                color: #FFFFFF !important;
+                font-weight: 700 !important;
+            }
+            .yt-mobile-nav-item.active svg {
+                stroke: #E50914 !important;
+            }
+            .yt-mobile-nav-badge {
+                position: absolute;
+                top: 0;
+                right: 22%;
+                background: #E50914;
+                color: #FFFFFF;
+                font-size: 0.56rem;
+                font-weight: 700;
+                padding: 1px 4px;
+                border-radius: 999px;
+                line-height: 1.2;
             }
         }
         @media (max-width: 400px) {
@@ -1564,6 +1678,30 @@ def get_google_oauth_config() -> tuple[str, str, str]:
     if "YOUR_GOOGLE_" in client_id or "YOUR_GOOGLE_" in client_secret:
         return "", "", redirect_uri
     return client_id, client_secret, redirect_uri
+
+
+def build_page_href(page_name: str) -> str:
+    """Build a direct URL to switch app pages while preserving session token and filters."""
+    params: dict[str, str] = {"page": page_name}
+    tok = st.session_state.get("session_token")
+    if tok:
+        params["sid"] = str(tok)
+    saved = st.session_state.get("saved_talks", [])
+    if saved:
+        params["wl"] = ",".join(str(i) for i in saved[:30])
+    hist = st.session_state.get("history", [])
+    if hist:
+        params["h"] = ",".join(str(i) for i in hist[:12])
+    cat = st.session_state.get("category_choice", "All")
+    if cat and cat != "All":
+        params["cat"] = cat
+    params.update(
+        _active_filter_params(
+            st.session_state.get("_min_year"),
+            st.session_state.get("_max_year"),
+        )
+    )
+    return "?" + urlencode(params)
 
 
 def build_watch_href(index: int) -> str:
@@ -2260,6 +2398,26 @@ def render_youtube_grid_card(
     )
 
 
+def render_mobile_bottom_nav(active_page: str, saved_count: int) -> None:
+    """Render a YouTube-style fixed bottom navigation bar on mobile screens."""
+    items = [
+        ("Home", "Home", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>', 0),
+        ("Trending", "Trending", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4.5 4 9a4 4 0 1 1-8 0c0-2.1 1-4.3 2-5.7 0 0 .3 1.7 1.5 2.2C11.7 5.2 12 2 12 2z"/></svg>', 0),
+        ("Watch", "Watch", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>', 0),
+        ("Watch Later", "Saved", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>', saved_count),
+        ("Account", "Profile", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>', 0),
+    ]
+    links_html = []
+    for page_key, label, svg_icon, badge_num in items:
+        cls = "yt-mobile-nav-item active" if active_page == page_key else "yt-mobile-nav-item"
+        href = build_page_href(page_key)
+        badge_html = f'<span class="yt-mobile-nav-badge">{badge_num}</span>' if badge_num > 0 else ""
+        links_html.append(
+            f'<a class="{cls}" href="{html.escape(href)}" target="_self">{badge_html}{svg_icon}<span>{html.escape(label)}</span></a>'
+        )
+    render_html(f'<nav class="yt-mobile-bottom-nav" aria-label="Mobile Navigation">{"".join(links_html)}</nav>')
+
+
 def render_youtube_grid(
     df: pd.DataFrame,
     indices: list[int],
@@ -2270,20 +2428,21 @@ def render_youtube_grid(
     keywords_map: dict[int, list[str]] | None = None,
     curated_map: dict[int, bool] | None = None,
 ) -> None:
-    for start in range(0, len(indices), columns_count):
-        row_indices = indices[start : start + columns_count]
-        cols = st.columns(columns_count, gap="medium")
-        for offset, idx in enumerate(row_indices):
-            with cols[offset]:
-                render_youtube_grid_card(
-                    df=df,
-                    index=idx,
-                    key_prefix=f"{key_prefix}_{start}_{offset}",
-                    show_thumbnails=show_thumbnails,
-                    score=scores.get(idx) if scores else None,
-                    shared_keywords=keywords_map.get(idx) if keywords_map else None,
-                    is_curated=curated_map.get(idx, False) if curated_map else False,
-                )
+    with st.container(key=f"yt_grid_{key_prefix}"):
+        for start in range(0, len(indices), columns_count):
+            row_indices = indices[start : start + columns_count]
+            cols = st.columns(columns_count, gap="medium")
+            for offset, idx in enumerate(row_indices):
+                with cols[offset]:
+                    render_youtube_grid_card(
+                        df=df,
+                        index=idx,
+                        key_prefix=f"{key_prefix}_{start}_{offset}",
+                        show_thumbnails=show_thumbnails,
+                        score=scores.get(idx) if scores else None,
+                        shared_keywords=keywords_map.get(idx) if keywords_map else None,
+                        is_curated=curated_map.get(idx, False) if curated_map else False,
+                    )
 
 
 def render_upnext_item(
@@ -2931,54 +3090,55 @@ elif active_page == "Home":
 
         if total_pages > 1:
             render_html("<hr class='side-divider' style='margin:6px 0 14px 0;'/>")
-            p1, p2, p3, p4, p5 = st.columns([0.85, 1.0, 1.5, 1.0, 0.85], gap="small")
-            with p1:
-                st.button(
-                    "First",
-                    key="home_pg_first",
-                    width="stretch",
-                    disabled=current_page <= 1,
-                    on_click=set_home_page,
-                    args=(1, total_pages),
-                )
-            with p2:
-                st.button(
-                    "Previous",
-                    key="home_pg_prev",
-                    width="stretch",
-                    disabled=current_page <= 1,
-                    on_click=set_home_page,
-                    args=(current_page - 1, total_pages),
-                )
-            with p3:
-                st.number_input(
-                    "Jump to page",
-                    min_value=1,
-                    max_value=total_pages,
-                    step=1,
-                    label_visibility="collapsed",
-                    key="home_pg_jump",
-                    on_change=on_jump_page_change,
-                    args=(total_pages,),
-                )
-            with p4:
-                st.button(
-                    "Next",
-                    key="home_pg_next",
-                    width="stretch",
-                    disabled=current_page >= total_pages,
-                    on_click=set_home_page,
-                    args=(current_page + 1, total_pages),
-                )
-            with p5:
-                st.button(
-                    "Last",
-                    key="home_pg_last",
-                    width="stretch",
-                    disabled=current_page >= total_pages,
-                    on_click=set_home_page,
-                    args=(total_pages, total_pages),
-                )
+            with st.container(key="yt_home_pagination"):
+                p1, p2, p3, p4, p5 = st.columns([0.85, 1.0, 1.5, 1.0, 0.85], gap="small")
+                with p1:
+                    st.button(
+                        "First",
+                        key="home_pg_first",
+                        width="stretch",
+                        disabled=current_page <= 1,
+                        on_click=set_home_page,
+                        args=(1, total_pages),
+                    )
+                with p2:
+                    st.button(
+                        "Previous",
+                        key="home_pg_prev",
+                        width="stretch",
+                        disabled=current_page <= 1,
+                        on_click=set_home_page,
+                        args=(current_page - 1, total_pages),
+                    )
+                with p3:
+                    st.number_input(
+                        "Jump to page",
+                        min_value=1,
+                        max_value=total_pages,
+                        step=1,
+                        label_visibility="collapsed",
+                        key="home_pg_jump",
+                        on_change=on_jump_page_change,
+                        args=(total_pages,),
+                    )
+                with p4:
+                    st.button(
+                        "Next",
+                        key="home_pg_next",
+                        width="stretch",
+                        disabled=current_page >= total_pages,
+                        on_click=set_home_page,
+                        args=(current_page + 1, total_pages),
+                    )
+                with p5:
+                    st.button(
+                        "Last",
+                        key="home_pg_last",
+                        width="stretch",
+                        disabled=current_page >= total_pages,
+                        on_click=set_home_page,
+                        args=(total_pages, total_pages),
+                    )
             render_html(
                 f'<div style="text-align:center; font-size:0.78rem; color:#8E8E8E; margin-top:6px;">'
                 f'Page {current_page:,} of {total_pages:,}  |  All {total_items:,} non-duplicate talks accessible'
@@ -3061,39 +3221,40 @@ elif active_page == "Watch":
 
         render_html(f'<div class="yt-watch-title">{html.escape(sel_title)}</div>')
 
-        ch_col, ac1, ac2, ac3 = st.columns([2.1, 1.15, 1.05, 0.75], gap="small")
-        with ch_col:
-            av_html = speaker_avatar_html(sel_speaker, sel_spk_photo, show_thumbnails=show_thumbnails)
-            render_html(
-                f"""
-                <div class="yt-channel-bar">
-                    {av_html}
-                    <div>
-                        <div class="yt-channel-title">{html.escape(sel_speaker)}</div>
-                        <div class="yt-channel-sub">{html.escape(truncate_text(sel_role, 50))}</div>
+        with st.container(key="yt_watch_actions"):
+            ch_col, ac1, ac2, ac3 = st.columns([2.1, 1.15, 1.05, 0.75], gap="small")
+            with ch_col:
+                av_html = speaker_avatar_html(sel_speaker, sel_spk_photo, show_thumbnails=show_thumbnails)
+                render_html(
+                    f"""
+                    <div class="yt-channel-bar">
+                        {av_html}
+                        <div>
+                            <div class="yt-channel-title">{html.escape(sel_speaker)}</div>
+                            <div class="yt-channel-sub">{html.escape(truncate_text(sel_role, 50))}</div>
+                        </div>
                     </div>
-                </div>
-                """
-            )
-        with ac1:
-            if sel_url.startswith("http"):
-                st.link_button("Watch on TED", sel_url, width="stretch")
-        with ac2:
-            st.button(
-                "Saved" if is_saved else "Watch Later",
-                key=f"watch_save_{selected_idx}",
-                width="stretch",
-                on_click=toggle_watch_later,
-                args=(selected_idx, sel_title),
-            )
-        with ac3:
-            st.button(
-                "Next",
-                key=f"watch_next_rand_{selected_idx}",
-                width="stretch",
-                on_click=handle_shuffle,
-                args=(len(talks_df),),
-            )
+                    """
+                )
+            with ac1:
+                if sel_url.startswith("http"):
+                    st.link_button("Watch on TED", sel_url, width="stretch")
+            with ac2:
+                st.button(
+                    "Saved" if is_saved else "Watch Later",
+                    key=f"watch_save_{selected_idx}",
+                    width="stretch",
+                    on_click=toggle_watch_later,
+                    args=(selected_idx, sel_title),
+                )
+            with ac3:
+                st.button(
+                    "Next",
+                    key=f"watch_next_rand_{selected_idx}",
+                    width="stretch",
+                    on_click=handle_shuffle,
+                    args=(len(talks_df),),
+                )
 
         hashtags_str = "  ".join(f"#{t.replace(' ', '')}" for t in sel_tags)
         stats_hdr = (
@@ -3346,3 +3507,5 @@ elif active_page == "Library":
         hide_index=True,
         column_config=col_config,
     )
+
+render_mobile_bottom_nav(active_page, saved_count)

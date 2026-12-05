@@ -503,23 +503,28 @@ def inject_pro_theme_css() -> None:
             max-width: 68vw !important;
         }
         div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(3) {
+            flex: 0 0 32px !important;
+            width: 32px !important;
+            min-width: 32px !important;
+        }
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(4) {
             flex: 0 0 64px !important;
             width: 64px !important;
             min-width: 64px !important;
         }
-        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(4) {
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(5) {
             flex: 1 1 0% !important;
         }
-        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(5) {
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(6) {
             display: none !important;
         }
-        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(6) {
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(7) {
             flex: 0 0 38px !important;
             width: 38px !important;
             min-width: 38px !important;
             justify-content: flex-end !important;
         }
-        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(7) {
+        div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div:nth-child(8) {
             flex: 0 0 46px !important;
             width: 46px !important;
             min-width: 46px !important;
@@ -566,11 +571,12 @@ def inject_pro_theme_css() -> None:
         div.st-key-search_query input {
             background-color: #121212 !important;
             border: 1px solid #303030 !important;
+            border-right: none !important;
             border-radius: 40px 0 0 40px !important;
             width: 100% !important;
             height: 40px !important;
             min-height: 40px !important;
-            padding: 0 16px 0 20px !important;
+            padding: 0 8px 0 20px !important;
             font-size: 0.94rem !important;
             color: #FFFFFF !important;
             box-sizing: border-box !important;
@@ -578,6 +584,38 @@ def inject_pro_theme_css() -> None:
         div.st-key-search_query input:focus {
             border-color: var(--red-primary) !important;
             box-shadow: none !important;
+        }
+        section[data-testid="stMain"] div.st-key-top_search_clear_btn .stButton > button,
+        section[data-testid="stMain"] div.st-key-top_search_clear_btn .stButton > button[kind="secondary"],
+        div.st-key-top_search_clear_btn button {
+            width: 32px !important;
+            min-width: 32px !important;
+            max-width: 32px !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            background-color: #121212 !important;
+            border: 1px solid #303030 !important;
+            border-left: none !important;
+            border-right: none !important;
+            font-size: 0 !important;
+            color: transparent !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 15px 15px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+        }
+        section[data-testid="stMain"] div.st-key-top_search_clear_btn .stButton > button:hover,
+        div.st-key-top_search_clear_btn button:hover {
+            background-color: #1A1A1A !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") !important;
+        }
+        div.st-key-top_search_clear_btn button * {
+            display: none !important;
         }
         div.st-key-top_search_btn,
         div.st-key-top_search_btn div[data-testid="tooltipHoverTarget"] {
@@ -1236,7 +1274,7 @@ def inject_pro_theme_css() -> None:
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] {
             display: flex !important;
             flex-wrap: nowrap !important;
-            gap: 8px !important;
+            gap: 0 !important;
             align-items: center !important;
             padding-bottom: 10px !important;
             border-bottom: 1px solid #1E1E1E !important;
@@ -1246,6 +1284,7 @@ def inject_pro_theme_css() -> None:
             flex: 0 0 38px !important;
             width: 38px !important;
             min-width: 38px !important;
+            margin-right: 8px !important;
         }
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(2) {
             flex: 1 1 auto !important;
@@ -1253,9 +1292,15 @@ def inject_pro_theme_css() -> None:
             min-width: 0 !important;
         }
         div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(3) {
-            flex: 0 0 42px !important;
-            width: 42px !important;
-            min-width: 42px !important;
+            flex: 0 0 34px !important;
+            width: 34px !important;
+            min-width: 34px !important;
+        }
+        div.st-key-yt_mob_search_row div[data-testid="stHorizontalBlock"] > div:nth-child(4) {
+            flex: 0 0 40px !important;
+            width: 40px !important;
+            min-width: 40px !important;
+            margin-left: 8px !important;
         }
         section[data-testid="stMain"] div.st-key-mob_search_back_btn .stButton > button,
         div.st-key-mob_search_back_btn button {
@@ -1276,8 +1321,35 @@ def inject_pro_theme_css() -> None:
             background-size: 20px 20px !important;
         }
         div.st-key-mob_search_back_btn button *,
+        div.st-key-mob_search_clear_input_btn button *,
         div.st-key-mob_search_submit_btn button * {
             display: none !important;
+        }
+        section[data-testid="stMain"] div.st-key-mob_search_clear_input_btn .stButton > button,
+        div.st-key-mob_search_clear_input_btn button {
+            width: 34px !important;
+            min-width: 34px !important;
+            max-width: 34px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 0 999px 999px 0 !important;
+            background-color: #222222 !important;
+            border: 1px solid #303030 !important;
+            border-left: none !important;
+            font-size: 0 !important;
+            color: transparent !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23AAAAAA' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 16px 16px !important;
+            box-shadow: none !important;
+        }
+        section[data-testid="stMain"] div.st-key-mob_search_clear_input_btn .stButton > button:hover,
+        div.st-key-mob_search_clear_input_btn button:hover {
+            background-color: #2A2A2A !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") !important;
         }
         section[data-testid="stMain"] div.st-key-mob_search_submit_btn .stButton > button,
         div.st-key-mob_search_submit_btn button {
@@ -1311,10 +1383,11 @@ def inject_pro_theme_css() -> None:
         div.st-key-mobile_search_input input {
             background-color: #222222 !important;
             border: 1px solid #303030 !important;
-            border-radius: 999px !important;
+            border-right: none !important;
+            border-radius: 999px 0 0 999px !important;
             height: 38px !important;
             min-height: 38px !important;
-            padding: 0 16px !important;
+            padding: 0 8px 0 16px !important;
             font-size: 0.94rem !important;
             color: #FFFFFF !important;
         }
@@ -1443,27 +1516,29 @@ def inject_pro_theme_css() -> None:
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(3),
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(3),
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(4),
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(4) {
-                display: none !important;
-            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(4),
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(5),
             div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(5) {
+                display: none !important;
+            }
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(6),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(6) {
                 display: flex !important;
                 flex: 0 0 36px !important;
                 width: 36px !important;
                 min-width: 36px !important;
                 justify-content: flex-end !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(6),
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(6) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(7),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(7) {
                 flex: 0 0 40px !important;
                 width: 40px !important;
                 min-width: 40px !important;
                 padding-left: 6px !important;
                 justify-content: flex-end !important;
             }
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(7),
-            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(7) {
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(8),
+            div.st-key-yt_topbar div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(8) {
                 flex: 0 0 40px !important;
                 width: 40px !important;
                 min-width: 40px !important;
@@ -2208,6 +2283,11 @@ def run_history_search(query_text: str) -> None:
     trigger_search()
 
 
+def clear_mobile_search_input() -> None:
+    st.session_state["mobile_search_input"] = ""
+    st.session_state["search_query"] = ""
+
+
 def clear_search_history() -> None:
     st.session_state["search_history"] = []
 
@@ -2944,7 +3024,7 @@ def render_mobile_search_screen(
     """Render a full-screen YouTube-style mobile search page with search history."""
     with st.container(key="yt_mobile_search_screen"):
         with st.container(key="yt_mob_search_row"):
-            ms_back, ms_inp, ms_go = st.columns([0.5, 4.0, 0.55], gap="small")
+            ms_back, ms_inp, ms_clr, ms_go = st.columns([0.5, 3.6, 0.45, 0.55], gap="small")
             with ms_back:
                 st.button(
                     "Back",
@@ -2960,6 +3040,14 @@ def render_mobile_search_screen(
                     placeholder="Search TEDTalks",
                     label_visibility="collapsed",
                     on_change=trigger_mobile_search,
+                )
+            with ms_clr:
+                st.button(
+                    "Clear",
+                    key="mob_search_clear_input_btn",
+                    type="secondary",
+                    help="Clear text",
+                    on_click=clear_mobile_search_input,
                 )
             with ms_go:
                 st.button(
@@ -3035,8 +3123,8 @@ if st.session_state.get("mobile_search_open"):
 
 
 with st.container(key="yt_topbar"):
-    _top_sp_l, top_search_col, top_go_col, _top_sp_r, top_mob_search_col, top_back_col, top_fwd_col = st.columns(
-        [1.1, 3.6, 0.45, 0.75, 0.25, 0.25, 0.25],
+    _top_sp_l, top_search_col, top_clear_col, top_go_col, _top_sp_r, top_mob_search_col, top_back_col, top_fwd_col = st.columns(
+        [1.1, 3.35, 0.25, 0.45, 0.75, 0.25, 0.25, 0.25],
         gap="small",
     )
     with _top_sp_l:
@@ -3048,6 +3136,14 @@ with st.container(key="yt_topbar"):
             placeholder="Search",
             label_visibility="collapsed",
             on_change=trigger_search,
+        )
+    with top_clear_col:
+        st.button(
+            "Clear",
+            key="top_search_clear_btn",
+            type="secondary",
+            help="Clear search text",
+            on_click=clear_search,
         )
     with top_go_col:
         st.button(

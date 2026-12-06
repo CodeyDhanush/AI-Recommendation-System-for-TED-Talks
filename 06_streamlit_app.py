@@ -389,20 +389,61 @@ def inject_pro_theme_css() -> None:
         .topbar-brand .topbar-ted {
             color: var(--red-primary);
         }
-        div[data-testid="stTextInput"] input {
+        div[data-testid="stTextInput"] [data-testid="InputInstructions"],
+        div[data-testid="stForm"] [data-testid="InputInstructions"] {
+            display: none !important;
+        }
+        div[data-testid="stForm"] div[data-testid="stTextInput"] div[data-testid="stTextInputRootElement"] {
             background-color: #121212 !important;
             border: 1px solid #2A2A2A !important;
             border-radius: 999px !important;
-            padding: 0.56rem 1.2rem !important;
+            box-shadow: none !important;
+            outline: none !important;
+            overflow: hidden !important;
+            padding: 0 0.35rem !important;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+        }
+        div[data-testid="stForm"] div[data-testid="stTextInput"] div[data-testid="stTextInputRootElement"]:focus-within {
+            border-color: var(--red-primary) !important;
+            box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.35) !important;
+        }
+        div[data-testid="stForm"] div[data-testid="stTextInput"] div[data-baseweb="input"],
+        div[data-testid="stForm"] div[data-testid="stTextInput"] div[data-baseweb="base-input"] {
+            background-color: transparent !important;
+            border: 0 !important;
+            border-width: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        div[data-testid="stForm"] div[data-testid="stTextInput"] input {
+            background-color: transparent !important;
+            border: 0 !important;
+            border-width: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            outline: none !important;
+            padding: 0.56rem 0.9rem !important;
             color: #FFFFFF !important;
             font-size: 0.92rem !important;
         }
-        div[data-testid="stTextInput"] input::placeholder {
+        div[data-testid="stForm"] div[data-testid="stTextInput"] input::placeholder {
             color: #7A7A7A !important;
         }
-        div[data-testid="stTextInput"] input:focus {
-            border-color: var(--red-primary) !important;
-            box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.35) !important;
+        div[data-testid="stForm"] div[data-testid="stTextInput"] input:focus {
+            border: 0 !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        div[data-testid="stForm"] div[data-testid="stTextInput"] button {
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            color: #A3A3A3 !important;
+        }
+        div[data-testid="stForm"] div[data-testid="stTextInput"] button:hover {
+            color: #FFFFFF !important;
+            background: transparent !important;
         }
 
         /* Main Area Buttons */

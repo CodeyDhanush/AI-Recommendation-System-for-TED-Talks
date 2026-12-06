@@ -2566,29 +2566,62 @@ def clear_watch_later() -> None:
 
 
 # ---------------------------- Auth & Account Views ----------------------------
-def render_auth_page() -> None:
+def _build_auth_thumbnail_marquee_html(talks_df: pd.DataFrame | None) -> str:
+    """Build 3 inline horizontal scrolling TED thumbnail marquee rows for the auth backdrop."""
+    if talks_df is None or talks_df.empty or "url__photo__talk" not in talks_df.columns:
+        return ""
+    valid = talks_df.loc[talks_df["url__photo__talk"].astype(str).str.startswith("http")].copy()
+    if valid.empty:
+        return ""
+    if "talk__name" in valid.columns:
+        safe_mask = ~valid["talk__name"].astype(str).str.contains(
+            r"\b(?:sex|orgasm|porn|nudity|erotic)\b", case=False, regex=True, na=False
+        )
+        valid = valid.loc[safe_mask]
+    if "view_count_num" in valid.columns:
+        valid = valid.sort_values("view_count_num", ascending=False)
+    urls: list[str] = []
+    seen: set[str] = set()
+    for raw_url in valid["url__photo__talk"].head(60):
+        u = str(raw_url or "").strip()
+        if u.startswith("http") and u not in seen:
+            seen.add(u)
+            urls.append(u)
+            if len(urls) >= 24:
+                break
+    if not urls:
+        return ""
+
+    while len(urls) < 24:
+        urls = (urls + urls)[:24]
+
+    row_specs = [
+        ("row-a", urls[0:8]),
+        ("row-b", urls[8:16]),
+        ("row-c", urls[16:24]),
+    ]
+    row_html_parts: list[str] = []
+    for row_cls, row_urls in row_specs:
+        items = "".join(
+            f'<div class="auth-bg-thumb"><img src="{html.escape(u)}" alt="" loading="eager" referrerpolicy="no-referrer" '
+            f'onerror="this.parentElement.style.display=\'none\';" /></div>'
+            for u in (row_urls + row_urls)
+        )
+        row_html_parts.append(f'<div class="auth-marquee-row {row_cls}">{items}</div>')
+    return f'<div class="auth-marquee-wrap">{"".join(row_html_parts)}</div>'
+
+
+def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
+    marquee_html = _build_auth_thumbnail_marquee_html(talks_df)
     render_html(
-        """
+        f"""
         <div class="auth-bg-scene" aria-hidden="true">
+            {marquee_html}
+            <div class="auth-vignette"></div>
             <div class="auth-orb auth-orb-1"></div>
             <div class="auth-orb auth-orb-2"></div>
             <div class="auth-orb auth-orb-3"></div>
-            <div class="auth-grid-overlay"></div>
             <div class="auth-beam"></div>
-            <div class="auth-marquee-wrap">
-                <div class="auth-marquee-row row-a">
-                    <span>4,609 TED Talks</span><span>TF-IDF Vector Space</span><span>Artificial Intelligence</span><span>Cosine Similarity</span><span>Curated Link Boost</span><span>Science &amp; Space</span><span>Creativity</span><span>Leadership</span>
-                    <span>4,609 TED Talks</span><span>TF-IDF Vector Space</span><span>Artificial Intelligence</span><span>Cosine Similarity</span><span>Curated Link Boost</span><span>Science &amp; Space</span><span>Creativity</span><span>Leadership</span>
-                </div>
-                <div class="auth-marquee-row row-b">
-                    <span>10,000 N-Gram Features</span><span>Personalized Centroid</span><span>Education</span><span>Climate Change</span><span>Design &amp; Tech</span><span>Watch Later Sync</span><span>Neural Networks</span><span>Global Stories</span>
-                    <span>10,000 N-Gram Features</span><span>Personalized Centroid</span><span>Education</span><span>Climate Change</span><span>Design &amp; Tech</span><span>Watch Later Sync</span><span>Neural Networks</span><span>Global Stories</span>
-                </div>
-                <div class="auth-marquee-row row-c">
-                    <span>Hybrid Discovery</span><span>Transcript Intelligence</span><span>Technology</span><span>Health &amp; Medicine</span><span>Psychology</span><span>Human Potential</span><span>Future Cities</span><span>Social Impact</span>
-                    <span>Hybrid Discovery</span><span>Transcript Intelligence</span><span>Technology</span><span>Health &amp; Medicine</span><span>Psychology</span><span>Human Potential</span><span>Future Cities</span><span>Social Impact</span>
-                </div>
-            </div>
             <span class="auth-spark sp-1"></span>
             <span class="auth-spark sp-2"></span>
             <span class="auth-spark sp-3"></span>
@@ -3140,38 +3173,51 @@ if not is_auth:
             background: radial-gradient(circle, rgba(255, 68, 68, 0.14), rgba(255, 68, 68, 0) 70%);
             animation: authOrbFloatA 18s ease-in-out infinite alternate-reverse;
         }
+        .auth-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(7, 7, 10, 0.36) 0%, rgba(7, 7, 10, 0.64) 62%, rgba(5, 5, 7, 0.86) 100%);
+            z-index: 1;
+        }
         .auth-marquee-wrap {
             position: absolute;
             inset: 0;
+            z-index: 0;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            padding: 7vh 0;
-            opacity: 0.45;
-            transform: rotate(-4deg) scale(1.08);
+            justify-content: space-evenly;
+            padding: 2vh 0;
+            opacity: 0.58;
+            overflow: hidden;
         }
         .auth-marquee-row {
             display: flex;
-            gap: 16px;
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
             width: max-content;
             will-change: transform;
         }
-        .auth-marquee-row span {
-            display: inline-flex;
-            align-items: center;
-            padding: 7px 16px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.34);
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            white-space: nowrap;
+        .auth-bg-thumb {
+            width: 210px;
+            height: 118px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #141418;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
         }
-        .auth-marquee-row.row-a { animation: authMarqueeLeft 44s linear infinite; }
-        .auth-marquee-row.row-b { animation: authMarqueeRight 52s linear infinite; }
-        .auth-marquee-row.row-c { animation: authMarqueeLeft 48s linear infinite; }
+        .auth-bg-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(0.95) contrast(1.06);
+        }
+        .auth-marquee-row.row-a { animation: authMarqueeLeft 52s linear infinite; }
+        .auth-marquee-row.row-b { animation: authMarqueeRight 60s linear infinite; }
+        .auth-marquee-row.row-c { animation: authMarqueeLeft 56s linear infinite; }
         .auth-spark {
             position: absolute;
             width: 4px;
@@ -3296,7 +3342,12 @@ if not is_auth:
                 font-size: 2.3rem;
             }
             .auth-marquee-wrap {
-                opacity: 0.32;
+                opacity: 0.50;
+            }
+            .auth-bg-thumb {
+                width: 148px;
+                height: 84px;
+                border-radius: 8px;
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -3308,7 +3359,7 @@ if not is_auth:
         """,
         unsafe_allow_html=True,
     )
-    render_auth_page()
+    render_auth_page(talks_df)
     st.stop()
 
 # ------------------------------------------------------------------------------

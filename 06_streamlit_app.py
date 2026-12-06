@@ -1580,10 +1580,31 @@ def inject_pro_theme_css() -> None:
                 left: 0 !important;
                 margin-top: 0 !important;
                 height: calc(100dvh - 60px) !important;
-                width: 82vw !important;
-                max-width: 310px !important;
+                width: 48vw !important;
+                min-width: 0 !important;
+                max-width: 50vw !important;
+                flex: 0 0 48vw !important;
                 z-index: 1000004 !important;
                 box-shadow: 8px 0 32px rgba(0, 0, 0, 0.85) !important;
+            }
+            section[data-testid="stSidebar"][data-collapsed="false"] > div:first-child,
+            section[data-testid="stSidebar"][data-collapsed="false"] div[data-testid="stSidebarContent"] {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                padding-left: 0.55rem !important;
+                padding-right: 0.55rem !important;
+            }
+            section[data-testid="stSidebar"][data-collapsed="false"] .stButton > button {
+                padding: 0.4rem 0.55rem !important;
+                font-size: 0.8rem !important;
+            }
+            section[data-testid="stSidebar"][data-collapsed="false"] div[data-testid="stExpander"] summary {
+                padding: 0.45rem 0.6rem !important;
+                font-size: 0.82rem !important;
+            }
+            section[data-testid="stSidebar"][data-collapsed="false"] div[data-testid="stExpanderDetails"] {
+                padding: 0.55rem 0.45rem 0.5rem 0.45rem !important;
             }
             section[data-testid="stMain"] {
                 width: 100% !important;

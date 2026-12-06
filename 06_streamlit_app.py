@@ -7,12 +7,14 @@ import os
 from pathlib import Path
 import random
 import re
+import secrets
 import sys
 from urllib.parse import urlencode
 
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 _ROOT_PATH = Path(__file__).resolve().parent
 _ROOT = str(_ROOT_PATH)
@@ -178,6 +180,17 @@ def inject_pro_theme_css() -> None:
         }
         div[data-testid="stLogoSpacer"] {
             display: none !important;
+        }
+        div[data-testid="stElementContainer"]:has(> iframe[height="0"]) {
+            position: fixed !important;
+            top: -9999px !important;
+            left: -9999px !important;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
         }
         div[data-testid="stSidebarCollapseButton"] {
             position: fixed !important;
@@ -2392,6 +2405,7 @@ def login_user(user_dict: dict) -> None:
     st.session_state["nav_stack"] = []
     st.session_state["nav_idx"] = -1
     st.session_state["_nav_jumping"] = False
+    st.session_state["_auto_close_sidebar_nonce"] = secrets.token_hex(6)
     sync_query_params()
 
 
@@ -3368,6 +3382,58 @@ if not is_auth:
 oauth_toast = st.session_state.pop("oauth_toast", None)
 if oauth_toast:
     st.toast(oauth_toast)
+
+auto_close_nonce = st.session_state.pop("_auto_close_sidebar_nonce", None)
+if auto_close_nonce:
+    components.html(
+        f"""
+        <script>
+        (function() {{
+            const w = window.parent;
+            const d = w.document;
+            const nonce = "{auto_close_nonce}";
+            if (w.__tedPostLoginSidebarNonce === nonce) return;
+            w.__tedPostLoginSidebarNonce = nonce;
+            if (w.__tedSidebarAutoCloseTimer) {{
+                clearTimeout(w.__tedSidebarAutoCloseTimer);
+                w.__tedSidebarAutoCloseTimer = null;
+            }}
+            let userInteracted = false;
+            const cancelAutoClose = () => {{
+                userInteracted = true;
+                if (w.__tedSidebarAutoCloseTimer) {{
+                    clearTimeout(w.__tedSidebarAutoCloseTimer);
+                    w.__tedSidebarAutoCloseTimer = null;
+                }}
+            }};
+            d.addEventListener('pointerdown', (ev) => {{
+                const t = ev.target;
+                if (t && t.closest && (
+                    t.closest('[data-testid="stExpandSidebarButton"]') ||
+                    t.closest('[data-testid="stSidebarCollapseButton"]')
+                )) {{
+                    cancelAutoClose();
+                }}
+            }}, true);
+            w.__tedSidebarAutoCloseTimer = setTimeout(() => {{
+                w.__tedSidebarAutoCloseTimer = null;
+                if (userInteracted) return;
+                const sb = d.querySelector('section[data-testid="stSidebar"]');
+                if (!sb || sb.getAttribute('data-collapsed') !== 'false') return;
+                const rawBtn = d.querySelector(
+                    '[data-testid="stSidebarCollapseButton"] button, button[data-testid="stSidebarCollapseButton"], [data-testid="stSidebarCollapseButton"]'
+                );
+                const btn = (rawBtn && rawBtn.tagName !== 'BUTTON' && rawBtn.querySelector('button'))
+                    ? rawBtn.querySelector('button')
+                    : rawBtn;
+                if (btn) btn.click();
+            }}, 2000);
+        }})();
+        </script>
+        """,
+        height=0,
+        width=0,
+    )
 
 active_page = st.session_state["active_page"]
 if active_page == "Auth":

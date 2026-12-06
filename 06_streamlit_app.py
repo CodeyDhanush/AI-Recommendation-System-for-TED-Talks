@@ -2569,12 +2569,44 @@ def clear_watch_later() -> None:
 def render_auth_page() -> None:
     render_html(
         """
-        <div style="text-align: center; padding: 1.2rem 0 1.4rem 0;">
-            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; color: #FFFFFF; line-height: 1.1;">
-                <span style="color: #E50914;">TED</span>Talks <span style="font-size: 1.05rem; background: #E50914; color: #FFFFFF; padding: 3px 8px; border-radius: 6px; vertical-align: middle; font-weight: 700;">AI</span>
+        <div class="auth-bg-scene" aria-hidden="true">
+            <div class="auth-orb auth-orb-1"></div>
+            <div class="auth-orb auth-orb-2"></div>
+            <div class="auth-orb auth-orb-3"></div>
+            <div class="auth-grid-overlay"></div>
+            <div class="auth-beam"></div>
+            <div class="auth-marquee-wrap">
+                <div class="auth-marquee-row row-a">
+                    <span>4,609 TED Talks</span><span>TF-IDF Vector Space</span><span>Artificial Intelligence</span><span>Cosine Similarity</span><span>Curated Link Boost</span><span>Science &amp; Space</span><span>Creativity</span><span>Leadership</span>
+                    <span>4,609 TED Talks</span><span>TF-IDF Vector Space</span><span>Artificial Intelligence</span><span>Cosine Similarity</span><span>Curated Link Boost</span><span>Science &amp; Space</span><span>Creativity</span><span>Leadership</span>
+                </div>
+                <div class="auth-marquee-row row-b">
+                    <span>10,000 N-Gram Features</span><span>Personalized Centroid</span><span>Education</span><span>Climate Change</span><span>Design &amp; Tech</span><span>Watch Later Sync</span><span>Neural Networks</span><span>Global Stories</span>
+                    <span>10,000 N-Gram Features</span><span>Personalized Centroid</span><span>Education</span><span>Climate Change</span><span>Design &amp; Tech</span><span>Watch Later Sync</span><span>Neural Networks</span><span>Global Stories</span>
+                </div>
+                <div class="auth-marquee-row row-c">
+                    <span>Hybrid Discovery</span><span>Transcript Intelligence</span><span>Technology</span><span>Health &amp; Medicine</span><span>Psychology</span><span>Human Potential</span><span>Future Cities</span><span>Social Impact</span>
+                    <span>Hybrid Discovery</span><span>Transcript Intelligence</span><span>Technology</span><span>Health &amp; Medicine</span><span>Psychology</span><span>Human Potential</span><span>Future Cities</span><span>Social Impact</span>
+                </div>
             </div>
-            <div style="color: #A3A3A3; font-size: 0.95rem; margin-top: 10px; font-weight: 400; line-height: 1.4;">
+            <span class="auth-spark sp-1"></span>
+            <span class="auth-spark sp-2"></span>
+            <span class="auth-spark sp-3"></span>
+            <span class="auth-spark sp-4"></span>
+            <span class="auth-spark sp-5"></span>
+            <span class="auth-spark sp-6"></span>
+        </div>
+        <div class="auth-hero-wrap">
+            <div class="auth-hero-title">
+                <span style="color: #E50914;">TED</span>Talks <span class="auth-ai-badge">AI</span>
+            </div>
+            <div class="auth-hero-sub">
                 Ideas worth watching — personalized with AI recommendations.
+            </div>
+            <div class="auth-info-strip">
+                <span class="auth-info-pill"><span class="auth-live-dot"></span>4,609 Talks</span>
+                <span class="auth-info-pill">10K TF-IDF Features</span>
+                <span class="auth-info-pill">Hybrid AI Engine</span>
             </div>
         </div>
         """
@@ -3030,20 +3062,246 @@ if not is_auth:
         [data-testid="stSidebar"], section[data-testid="stSidebar"], div[data-testid="collapsedControl"] {
             display: none !important;
         }
+        .stApp {
+            background: #070709 !important;
+        }
+        section[data-testid="stMain"] {
+            background: transparent !important;
+            overflow-y: auto !important;
+        }
         div[data-testid="stAppViewContainer"] > div:has(> header[data-testid="stHeader"]) {
             padding-top: 0 !important;
         }
         section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
         .block-container {
+            position: relative !important;
+            z-index: 2 !important;
             max-width: 520px !important;
-            padding-top: 3.2rem !important;
+            padding-top: 2.4rem !important;
             padding-bottom: 4rem !important;
             margin: 0 auto !important;
+        }
+        .auth-bg-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 18%, rgba(229, 9, 20, 0.14) 0%, rgba(12, 12, 16, 0.96) 58%, #060608 100%);
+        }
+        .auth-grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.85) 15%, transparent 78%);
+            -webkit-mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.85) 15%, transparent 78%);
+        }
+        .auth-beam {
+            position: absolute;
+            top: -35%;
+            left: 50%;
+            width: 140vw;
+            height: 90vh;
+            transform: translateX(-50%);
+            background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(229, 9, 20, 0.12) 22deg, rgba(255, 255, 255, 0.03) 34deg, transparent 58deg);
+            filter: blur(24px);
+            animation: authBeamSweep 14s ease-in-out infinite alternate;
+        }
+        .auth-orb {
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(75px);
+            will-change: transform, opacity;
+        }
+        .auth-orb-1 {
+            width: 440px;
+            height: 440px;
+            top: -110px;
+            left: -80px;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.34), rgba(229, 9, 20, 0) 70%);
+            animation: authOrbFloatA 16s ease-in-out infinite alternate;
+        }
+        .auth-orb-2 {
+            width: 480px;
+            height: 480px;
+            bottom: -140px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(185, 28, 28, 0.28), rgba(185, 28, 28, 0) 72%);
+            animation: authOrbFloatB 20s ease-in-out infinite alternate;
+        }
+        .auth-orb-3 {
+            width: 320px;
+            height: 320px;
+            top: 42%;
+            left: 62%;
+            background: radial-gradient(circle, rgba(255, 68, 68, 0.14), rgba(255, 68, 68, 0) 70%);
+            animation: authOrbFloatA 18s ease-in-out infinite alternate-reverse;
+        }
+        .auth-marquee-wrap {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 7vh 0;
+            opacity: 0.45;
+            transform: rotate(-4deg) scale(1.08);
+        }
+        .auth-marquee-row {
+            display: flex;
+            gap: 16px;
+            width: max-content;
+            will-change: transform;
+        }
+        .auth-marquee-row span {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.34);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+        .auth-marquee-row.row-a { animation: authMarqueeLeft 44s linear infinite; }
+        .auth-marquee-row.row-b { animation: authMarqueeRight 52s linear infinite; }
+        .auth-marquee-row.row-c { animation: authMarqueeLeft 48s linear infinite; }
+        .auth-spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 85, 85, 0.65);
+            box-shadow: 0 0 12px rgba(229, 9, 20, 0.85);
+            animation: authSparkRise 11s linear infinite;
+        }
+        .sp-1 { left: 14%; bottom: -20px; animation-duration: 9s; animation-delay: 0s; }
+        .sp-2 { left: 28%; bottom: -20px; animation-duration: 13s; animation-delay: 2.5s; }
+        .sp-3 { left: 46%; bottom: -20px; animation-duration: 10s; animation-delay: 4s; }
+        .sp-4 { left: 66%; bottom: -20px; animation-duration: 14s; animation-delay: 1s; }
+        .sp-5 { left: 82%; bottom: -20px; animation-duration: 11s; animation-delay: 3.5s; }
+        .sp-6 { left: 91%; bottom: -20px; animation-duration: 12s; animation-delay: 5.5s; }
+        .auth-hero-wrap {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0.8rem 0 1.15rem 0;
+        }
+        .auth-hero-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: #FFFFFF;
+            line-height: 1.1;
+        }
+        .auth-ai-badge {
+            font-size: 1.05rem;
+            background: linear-gradient(135deg, #E50914 0%, #B91C1C 100%);
+            color: #FFFFFF;
+            padding: 3px 9px;
+            border-radius: 6px;
+            vertical-align: middle;
+            font-weight: 700;
+            box-shadow: 0 0 18px rgba(229, 9, 20, 0.45);
+        }
+        .auth-hero-sub {
+            color: #B8B8C0;
+            font-size: 0.94rem;
+            margin-top: 9px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .auth-info-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .auth-info-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #E5E5E5;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            backdrop-filter: blur(8px);
+        }
+        .auth-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #E50914;
+            box-shadow: 0 0 8px #E50914;
+            animation: authPulseDot 2.2s ease-in-out infinite;
+        }
+        div[data-testid="stForm"] {
+            position: relative !important;
+            z-index: 2 !important;
+            background: rgba(15, 15, 18, 0.80) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(229, 9, 20, 0.08) !important;
+        }
+        @keyframes authOrbFloatA {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(70px, 55px, 0) scale(1.14); }
+        }
+        @keyframes authOrbFloatB {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-80px, -60px, 0) scale(1.12); }
+        }
+        @keyframes authBeamSweep {
+            0% { transform: translateX(-54%) rotate(-4deg); opacity: 0.65; }
+            100% { transform: translateX(-46%) rotate(4deg); opacity: 1; }
+        }
+        @keyframes authMarqueeLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes authMarqueeRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes authSparkRise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.5; }
+            100% { transform: translateY(-95vh) scale(1.3); opacity: 0; }
+        }
+        @keyframes authPulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.35); }
         }
         @media (max-width: 767px) {
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
             .block-container {
-                padding: 1.25rem 1rem 3rem 1rem !important;
+                padding: 1.1rem 0.95rem 3rem 0.95rem !important;
+            }
+            .auth-hero-title {
+                font-size: 2.3rem;
+            }
+            .auth-marquee-wrap {
+                opacity: 0.32;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .auth-orb, .auth-beam, .auth-marquee-row, .auth-spark, .auth-live-dot {
+                animation: none !important;
             }
         }
         </style>

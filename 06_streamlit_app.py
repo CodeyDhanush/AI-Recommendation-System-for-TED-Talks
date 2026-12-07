@@ -341,6 +341,22 @@ def inject_pro_theme_css() -> None:
             background-color: #111111 !important;
             padding: 0.75rem 0.7rem 0.6rem 0.7rem !important;
         }
+        div.st-key-ted_sidebar_bridge {
+            width: 100% !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        div.st-key-ted_sidebar_bridge > div,
+        div.st-key-ted_sidebar_bridge div[data-testid="stElementContainer"] {
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 0 !important;
+        }
 
         /* ---------------- Top Search Bar ---------------- */
         div[data-testid="stToolbarActions"],
@@ -2572,7 +2588,7 @@ def clear_search() -> None:
     sync_query_params()
 
 
-def open_watch_page(index: int, toast_msg: str | None = None) -> None:
+def open_watch_page(index: int, toast_msg: str | None = None, close_sidebar: bool = False) -> None:
     idx = int(index)
     st.session_state["selected_talk"] = idx
     st.session_state["active_page"] = "Watch"
@@ -2581,6 +2597,8 @@ def open_watch_page(index: int, toast_msg: str | None = None) -> None:
     user = st.session_state.get("auth_user")
     if user and user.get("id", 0) > 0:
         auth.record_user_view(user["id"], idx)
+    if close_sidebar:
+        _schedule_sidebar_close(50)
     sync_query_params()
     if toast_msg:
         st.toast(toast_msg)
@@ -3559,27 +3577,101 @@ if oauth_toast:
     st.toast(oauth_toast)
 
 auto_close_task = st.session_state.pop("_auto_close_sidebar_task", None)
-if auto_close_task and isinstance(auto_close_task, tuple) and len(auto_close_task) == 2:
-    task_nonce, task_delay_ms = auto_close_task
+has_auto_close = bool(auto_close_task and isinstance(auto_close_task, tuple) and len(auto_close_task) == 2)
+task_nonce = str(auto_close_task[0]) if has_auto_close else ""
+task_delay_ms = int(auto_close_task[1]) if has_auto_close else -1
+with st.container(key="ted_sidebar_bridge"):
     components.html(
         f"""
         <script>
         (function() {{
             const w = window.parent;
             const d = w.document;
+            const collapseSidebar = () => {{
+                const sb = d.querySelector('section[data-testid="stSidebar"]');
+                if (!sb || sb.getAttribute('data-collapsed') !== 'false') return;
+                const rawBtn = d.querySelector(
+                    '[data-testid="stSidebarCollapseButton"] button, button[data-testid="stSidebarCollapseButton"], [data-testid="stSidebarCollapseButton"]'
+                );
+                const btn = (rawBtn && rawBtn.tagName !== 'BUTTON' && rawBtn.querySelector('button'))
+                    ? rawBtn.querySelector('button')
+                    : rawBtn;
+                if (btn) btn.click();
+            }};
+            w.__tedCollapseSidebar = collapseSidebar;
+
+            if (!w.__tedFeedFilterCloseBound) {{
+                w.__tedFeedFilterCloseBound = true;
+                let lastSummaryTapTs = 0;
+
+                const isFeedFilterSummary = (el) => {{
+                    const sum = el && el.closest
+                        ? el.closest('section[data-testid="stSidebar"] div[data-testid="stExpander"] summary')
+                        : null;
+                    if (!sum) return null;
+                    return (sum.innerText || '').includes('Feed Filters') ? sum : null;
+                }};
+
+                d.addEventListener('pointerdown', (ev) => {{
+                    const sum = isFeedFilterSummary(ev.target);
+                    if (!sum) return;
+                    const det = sum.closest('details');
+                    sum.__tedWasOpen = det ? Boolean(det.open) : false;
+                    lastSummaryTapTs = Date.now();
+                }}, true);
+
+                d.addEventListener('click', (ev) => {{
+                    const sum = isFeedFilterSummary(ev.target);
+                    if (!sum) return;
+                    const det = sum.closest('details');
+                    lastSummaryTapTs = Date.now();
+                    const wasOpen = sum.__tedWasOpen !== undefined
+                        ? Boolean(sum.__tedWasOpen)
+                        : Boolean(det && det.open);
+                    sum.__tedWasOpen = undefined;
+                    if (w.__tedPendingFFCheck) {{
+                        w.clearTimeout(w.__tedPendingFFCheck);
+                        w.__tedPendingFFCheck = null;
+                    }}
+                    w.__tedPendingFFCheck = w.setTimeout(() => {{
+                        w.__tedPendingFFCheck = null;
+                        const isStillOpen = det ? Boolean(det.open) : false;
+                        if (wasOpen && !isStillOpen) {{
+                            collapseSidebar();
+                        }}
+                    }}, 110);
+                }}, true);
+
+                d.addEventListener('toggle', (ev) => {{
+                    const det = ev.target;
+                    if (!det || det.tagName !== 'DETAILS') return;
+                    if (!det.closest || !det.closest('section[data-testid="stSidebar"] div[data-testid="stExpander"]')) return;
+                    const sum = det.querySelector('summary');
+                    if (!sum || !(sum.innerText || '').includes('Feed Filters')) return;
+                    if (!det.open && (Date.now() - lastSummaryTapTs) < 800) {{
+                        if (w.__tedPendingFFCheck) {{
+                            w.clearTimeout(w.__tedPendingFFCheck);
+                            w.__tedPendingFFCheck = null;
+                        }}
+                        w.setTimeout(collapseSidebar, 50);
+                    }}
+                }}, true);
+            }}
+
             const nonce = "{task_nonce}";
-            const delayMs = {int(task_delay_ms)};
+            const delayMs = {task_delay_ms};
+            if (!nonce || delayMs < 0) return;
             if (w.__tedSidebarAutoCloseNonce === nonce) return;
             w.__tedSidebarAutoCloseNonce = nonce;
             if (w.__tedSidebarAutoCloseTimer) {{
-                clearTimeout(w.__tedSidebarAutoCloseTimer);
+                w.clearTimeout(w.__tedSidebarAutoCloseTimer);
                 w.__tedSidebarAutoCloseTimer = null;
             }}
             let userInteracted = false;
             const cancelAutoClose = () => {{
                 userInteracted = true;
                 if (w.__tedSidebarAutoCloseTimer) {{
-                    clearTimeout(w.__tedSidebarAutoCloseTimer);
+                    w.clearTimeout(w.__tedSidebarAutoCloseTimer);
                     w.__tedSidebarAutoCloseTimer = null;
                 }}
             }};
@@ -3594,18 +3686,10 @@ if auto_close_task and isinstance(auto_close_task, tuple) and len(auto_close_tas
                     }}
                 }}, true);
             }}
-            w.__tedSidebarAutoCloseTimer = setTimeout(() => {{
+            w.__tedSidebarAutoCloseTimer = w.setTimeout(() => {{
                 w.__tedSidebarAutoCloseTimer = null;
                 if (userInteracted) return;
-                const sb = d.querySelector('section[data-testid="stSidebar"]');
-                if (!sb || sb.getAttribute('data-collapsed') !== 'false') return;
-                const rawBtn = d.querySelector(
-                    '[data-testid="stSidebarCollapseButton"] button, button[data-testid="stSidebarCollapseButton"], [data-testid="stSidebarCollapseButton"]'
-                );
-                const btn = (rawBtn && rawBtn.tagName !== 'BUTTON' && rawBtn.querySelector('button'))
-                    ? rawBtn.querySelector('button')
-                    : rawBtn;
-                if (btn) btn.click();
+                collapseSidebar();
             }}, delayMs);
         }})();
         </script>
@@ -3716,7 +3800,7 @@ with st.sidebar:
                     type="secondary",
                     width="stretch",
                     on_click=open_watch_page,
-                    args=(hist_idx,),
+                    args=(hist_idx, None, True),
                 )
 
 

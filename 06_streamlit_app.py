@@ -1005,19 +1005,37 @@ def inject_pro_theme_css() -> None:
             transform: scale(1.015);
         }
         div.st-key-yt_video_player {
-            width: 100% !important;
-            margin-bottom: 16px !important;
-        }
-        div.st-key-yt_video_player div[data-testid="stElementContainer"] {
-            margin: 0 !important;
-        }
-        div.st-key-yt_video_player iframe {
+            position: relative !important;
             width: 100% !important;
             aspect-ratio: 16 / 9 !important;
             height: auto !important;
             min-height: 220px !important;
+            margin-bottom: 18px !important;
             border-radius: 12px !important;
             border: 1px solid #262626 !important;
+            background: #000000 !important;
+            overflow: hidden !important;
+        }
+        div.st-key-yt_video_player > div,
+        div.st-key-yt_video_player div[data-testid="stVerticalBlock"],
+        div.st-key-yt_video_player div[data-testid="stLayoutWrapper"],
+        div.st-key-yt_video_player div[data-testid="stElementContainer"],
+        div.st-key-yt_video_player div[data-testid="stIFrame"] {
+            position: static !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        div.st-key-yt_video_player iframe {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            border-radius: 12px !important;
+            border: 0 !important;
             background: #000000 !important;
             display: block !important;
         }
@@ -1047,6 +1065,7 @@ def inject_pro_theme_css() -> None:
             letter-spacing: -0.02em;
             line-height: 1.26;
             color: #FFFFFF;
+            margin-top: 4px;
             margin-bottom: 12px;
         }
         .yt-channel-bar {
@@ -2725,20 +2744,6 @@ def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
                 <span class="auth-info-pill">10K TF-IDF Features</span>
                 <span class="auth-info-pill">In-App Video Player</span>
             </div>
-            <div class="auth-onboard-grid">
-                <div class="auth-onboard-card">
-                    <div class="auth-onboard-title">1. Watch Directly Here</div>
-                    <div class="auth-onboard-desc">Stream full TED talks inside the app player alongside speaker info &amp; transcripts.</div>
-                </div>
-                <div class="auth-onboard-card">
-                    <div class="auth-onboard-title">2. AI Up Next Engine</div>
-                    <div class="auth-onboard-desc">Matches talks by content &amp; curated links with shared theme tags.</div>
-                </div>
-                <div class="auth-onboard-card">
-                    <div class="auth-onboard-title">3. Saved Watchlist</div>
-                    <div class="auth-onboard-desc">Build your Watch Later queue and get a personalized Home feed.</div>
-                </div>
-            </div>
         </div>
         """
     )
@@ -3468,32 +3473,6 @@ if not is_auth:
             border-color: #E50914 !important;
             color: #FFFFFF !important;
         }
-        .auth-onboard-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 14px;
-            text-align: left;
-        }
-        .auth-onboard-card {
-            background: rgba(18, 18, 22, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            border-radius: 12px;
-            padding: 10px 12px;
-            backdrop-filter: blur(10px);
-        }
-        .auth-onboard-title {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.77rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            margin-bottom: 3px;
-        }
-        .auth-onboard-desc {
-            font-size: 0.7rem;
-            color: #B4B4BE;
-            line-height: 1.35;
-        }
         .auth-captcha-wrap {
             margin: 6px 0 6px 0;
         }
@@ -3558,10 +3537,6 @@ if not is_auth:
                 width: 148px;
                 height: 84px;
                 border-radius: 8px;
-            }
-            .auth-onboard-grid {
-                grid-template-columns: 1fr;
-                gap: 7px;
             }
         }
         @media (prefers-reduced-motion: reduce) {

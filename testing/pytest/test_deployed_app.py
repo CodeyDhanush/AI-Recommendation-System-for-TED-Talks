@@ -245,7 +245,7 @@ def test_live_http_endpoints_healthy() -> None:
 
 
 def test_live_auth_screen_and_google_oauth_button(live_browser: _LiveBrowser) -> None:
-    """Verify live Auth screen, onboarding cards, CAPTCHA, tabs, and Google OAuth2 link."""
+    """Verify live Auth screen, CAPTCHA, tabs, and Google OAuth2 link."""
     info = live_browser.eval_app(
         "const link = d.querySelector('a.google-oauth-btn');"
         "const tabs = [...d.querySelectorAll('[role=\"tab\"]')].map(t => t.innerText.trim());"
@@ -257,7 +257,7 @@ def test_live_auth_screen_and_google_oauth_button(live_browser: _LiveBrowser) ->
     assert info is not None
     assert info["exc"] == 0
     assert "TEDTalks" in info["title"]
-    assert info["cards"] == 3
+    assert info["cards"] == 0
     assert info["capImgs"] >= 1
     assert len(info["tabs"]) == 2
     assert any("Sign In" in t for t in info["tabs"])

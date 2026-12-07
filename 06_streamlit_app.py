@@ -9,7 +9,7 @@ import random
 import re
 import secrets
 import sys
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 import numpy as np
 import pandas as pd
@@ -1004,6 +1004,42 @@ def inject_pro_theme_css() -> None:
             filter: brightness(1.02);
             transform: scale(1.015);
         }
+        div.st-key-yt_video_player {
+            width: 100% !important;
+            margin-bottom: 16px !important;
+        }
+        div.st-key-yt_video_player div[data-testid="stElementContainer"] {
+            margin: 0 !important;
+        }
+        div.st-key-yt_video_player iframe {
+            width: 100% !important;
+            aspect-ratio: 16 / 9 !important;
+            height: auto !important;
+            min-height: 220px !important;
+            border-radius: 12px !important;
+            border: 1px solid #262626 !important;
+            background: #000000 !important;
+            display: block !important;
+        }
+        .yt-welcome-banner {
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.14) 0%, rgba(20, 20, 24, 0.94) 55%, rgba(16, 16, 18, 0.96) 100%);
+            border: 1px solid rgba(229, 9, 20, 0.35);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin: 6px 0 14px 0;
+        }
+        .yt-welcome-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+        .yt-welcome-text {
+            font-size: 0.85rem;
+            color: #D4D4D4;
+            line-height: 1.45;
+        }
         .yt-watch-title {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 1.42rem;
@@ -1928,6 +1964,18 @@ def render_html(markup: str) -> None:
     st.markdown(compact, unsafe_allow_html=True)
 
 
+def build_ted_embed_url(webpage_url: str) -> str:
+    """Convert a TED talk webpage URL into its embeddable iframe player URL."""
+    raw = str(webpage_url or "").strip()
+    if not raw.startswith("http"):
+        return ""
+    parsed = urlparse(raw)
+    path = parsed.path.strip("/")
+    if not path.startswith("talks/"):
+        return ""
+    return f"https://embed.ted.com/{path}"
+
+
 def safe_text(value, fallback: str = "Not available") -> str:
     text = str(value or "").strip()
     return text if text else fallback
@@ -2393,6 +2441,11 @@ def nav_go_forward() -> None:
         sync_query_params()
 
 
+def _schedule_sidebar_close(delay_ms: int = 50) -> None:
+    """Schedule a one-time automatic collapse of the sidebar on the next render."""
+    st.session_state["_auto_close_sidebar_task"] = (secrets.token_hex(6), max(0, int(delay_ms)))
+
+
 def login_user(user_dict: dict) -> None:
     st.session_state["auth_user"] = user_dict
     st.session_state["is_authenticated"] = True
@@ -2405,7 +2458,7 @@ def login_user(user_dict: dict) -> None:
     st.session_state["nav_stack"] = []
     st.session_state["nav_idx"] = -1
     st.session_state["_nav_jumping"] = False
-    st.session_state["_auto_close_sidebar_nonce"] = secrets.token_hex(6)
+    _schedule_sidebar_close(2000)
     sync_query_params()
 
 
@@ -2425,8 +2478,10 @@ def logout_user() -> None:
     st.toast("Signed out successfully.")
 
 
-def go_to_page(page: str) -> None:
+def go_to_page(page: str, close_sidebar: bool = False) -> None:
     st.session_state["active_page"] = page
+    if close_sidebar:
+        _schedule_sidebar_close(50)
     sync_query_params()
 
 
@@ -2625,6 +2680,21 @@ def _build_auth_thumbnail_marquee_html(talks_df: pd.DataFrame | None) -> str:
     return f'<div class="auth-marquee-wrap">{"".join(row_html_parts)}</div>'
 
 
+def _ensure_captcha_state(scope: str) -> tuple[str, str]:
+    """Return (image_data_uri, expected_code) stored strictly in server session_state."""
+    key = f"_captcha_{scope}"
+    pair = st.session_state.get(key)
+    if not pair or not isinstance(pair, tuple) or len(pair) != 2:
+        pair = auth.generate_captcha_challenge()
+        st.session_state[key] = pair
+    return pair
+
+
+def _rotate_captcha_state(scope: str) -> None:
+    """Issue a fresh CAPTCHA challenge and clear old input text."""
+    st.session_state[f"_captcha_{scope}"] = auth.generate_captcha_challenge()
+
+
 def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
     marquee_html = _build_auth_thumbnail_marquee_html(talks_df)
     render_html(
@@ -2648,12 +2718,26 @@ def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
                 <span style="color: #E50914;">TED</span>Talks <span class="auth-ai-badge">AI</span>
             </div>
             <div class="auth-hero-sub">
-                Ideas worth watching — personalized with AI recommendations.
+                Your AI-powered TED Talks cinema &amp; discovery hub — search, watch inside the app, and get smart recommendations.
             </div>
             <div class="auth-info-strip">
                 <span class="auth-info-pill"><span class="auth-live-dot"></span>4,609 Talks</span>
                 <span class="auth-info-pill">10K TF-IDF Features</span>
-                <span class="auth-info-pill">Hybrid AI Engine</span>
+                <span class="auth-info-pill">In-App Video Player</span>
+            </div>
+            <div class="auth-onboard-grid">
+                <div class="auth-onboard-card">
+                    <div class="auth-onboard-title">1. Watch Directly Here</div>
+                    <div class="auth-onboard-desc">Stream full TED talks inside the app player alongside speaker info &amp; transcripts.</div>
+                </div>
+                <div class="auth-onboard-card">
+                    <div class="auth-onboard-title">2. AI Up Next Engine</div>
+                    <div class="auth-onboard-desc">Matches talks by content &amp; curated links with shared theme tags.</div>
+                </div>
+                <div class="auth-onboard-card">
+                    <div class="auth-onboard-title">3. Saved Watchlist</div>
+                    <div class="auth-onboard-desc">Build your Watch Later queue and get a personalized Home feed.</div>
+                </div>
             </div>
         </div>
         """
@@ -2667,6 +2751,7 @@ def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
 
     with tab_login:
         st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+        login_cap_img, login_cap_expected = _ensure_captcha_state("login")
         with st.form("login_form", clear_on_submit=False):
             st.markdown(
                 "<div style='font-family: Plus Jakarta Sans, sans-serif; font-size: 1.15rem; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;'>Welcome Back</div>",
@@ -2674,18 +2759,45 @@ def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
             )
             login_ident = st.text_input("Email or Username", key="login_ident_input", placeholder="e.g. user@example.com")
             login_pw = st.text_input("Password", type="password", key="login_pw_input", placeholder="Enter your password")
-            submitted = st.form_submit_button("Sign In", type="primary", width="stretch")
-            if submitted:
-                success, msg, user_obj = auth.authenticate_user(login_ident, login_pw)
-                if success and user_obj:
-                    login_user(user_obj)
-                    st.toast(f"Welcome back, @{user_obj['username']}!")
-                    st.rerun()
+            render_html(
+                f"""
+                <div class="auth-captcha-wrap">
+                    <div class="auth-captcha-label">Security Check (Human Verification)</div>
+                    <img class="auth-captcha-img" src="{login_cap_img}" alt="Login security CAPTCHA" />
+                </div>
+                """
+            )
+            login_cap_ans = st.text_input(
+                "CAPTCHA Code",
+                key="login_captcha_input",
+                placeholder="Type the 5 characters shown above",
+                label_visibility="collapsed",
+            )
+            b_sub, b_ref = st.columns([2.2, 1.0], gap="small")
+            with b_sub:
+                submitted = st.form_submit_button("Sign In", type="primary", width="stretch")
+            with b_ref:
+                refresh_login_cap = st.form_submit_button("New CAPTCHA", type="secondary", width="stretch")
+            if refresh_login_cap:
+                _rotate_captcha_state("login")
+                st.rerun()
+            elif submitted:
+                if not auth.verify_captcha_answer(login_cap_ans, login_cap_expected):
+                    _rotate_captcha_state("login")
+                    st.error("Incorrect or missing CAPTCHA code. Please enter the new verification code.")
                 else:
-                    st.error(msg)
+                    _rotate_captcha_state("login")
+                    success, msg, user_obj = auth.authenticate_user(login_ident, login_pw)
+                    if success and user_obj:
+                        login_user(user_obj)
+                        st.toast(f"Welcome back, @{user_obj['username']}!")
+                        st.rerun()
+                    else:
+                        st.error(msg)
 
     with tab_signup:
         st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+        signup_cap_img, signup_cap_expected = _ensure_captcha_state("signup")
         with st.form("signup_form", clear_on_submit=False):
             st.markdown(
                 "<div style='font-family: Plus Jakarta Sans, sans-serif; font-size: 1.15rem; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;'>Create an Account</div>",
@@ -2695,11 +2807,37 @@ def render_auth_page(talks_df: pd.DataFrame | None = None) -> None:
             new_email = st.text_input("Email Address", key="reg_email_input", placeholder="e.g. alex@example.com")
             new_pw = st.text_input("Password", type="password", key="reg_pw_input", placeholder="Minimum 6 characters")
             new_pw_conf = st.text_input("Confirm Password", type="password", key="reg_pwc_input", placeholder="Repeat password")
-            created = st.form_submit_button("Create Account", type="primary", width="stretch")
-            if created:
-                if new_pw != new_pw_conf:
+            render_html(
+                f"""
+                <div class="auth-captcha-wrap">
+                    <div class="auth-captcha-label">Security Check (Human Verification)</div>
+                    <img class="auth-captcha-img" src="{signup_cap_img}" alt="Signup security CAPTCHA" />
+                </div>
+                """
+            )
+            reg_cap_ans = st.text_input(
+                "CAPTCHA Code",
+                key="reg_captcha_input",
+                placeholder="Type the 5 characters shown above",
+                label_visibility="collapsed",
+            )
+            c_sub, c_ref = st.columns([2.2, 1.0], gap="small")
+            with c_sub:
+                created = st.form_submit_button("Create Account", type="primary", width="stretch")
+            with c_ref:
+                refresh_signup_cap = st.form_submit_button("New CAPTCHA", type="secondary", width="stretch")
+            if refresh_signup_cap:
+                _rotate_captcha_state("signup")
+                st.rerun()
+            elif created:
+                if not auth.verify_captcha_answer(reg_cap_ans, signup_cap_expected):
+                    _rotate_captcha_state("signup")
+                    st.error("Incorrect or missing CAPTCHA code. Please enter the new verification code.")
+                elif new_pw != new_pw_conf:
+                    _rotate_captcha_state("signup")
                     st.error("Passwords do not match.")
                 else:
+                    _rotate_captcha_state("signup")
                     success, msg, user_obj = auth.register_user(new_user, new_email, new_pw)
                     if success and user_obj:
                         login_user(user_obj)
@@ -3310,12 +3448,70 @@ if not is_auth:
         div[data-testid="stForm"] {
             position: relative !important;
             z-index: 2 !important;
-            background: rgba(15, 15, 18, 0.80) !important;
+            background: rgba(15, 15, 18, 0.82) !important;
             backdrop-filter: blur(18px) !important;
             -webkit-backdrop-filter: blur(18px) !important;
             border: 1px solid rgba(255, 255, 255, 0.12) !important;
             border-radius: 18px !important;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(229, 9, 20, 0.08) !important;
+        }
+        div[data-testid="stForm"] button[kind="secondaryFormSubmit"] {
+            background-color: #1D1D22 !important;
+            color: #E5E5E5 !important;
+            border: 1px solid #35353D !important;
+            border-radius: 999px !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+        }
+        div[data-testid="stForm"] button[kind="secondaryFormSubmit"]:hover {
+            background-color: #2A2A32 !important;
+            border-color: #E50914 !important;
+            color: #FFFFFF !important;
+        }
+        .auth-onboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+            text-align: left;
+        }
+        .auth-onboard-card {
+            background: rgba(18, 18, 22, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 12px;
+            padding: 10px 12px;
+            backdrop-filter: blur(10px);
+        }
+        .auth-onboard-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.77rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 3px;
+        }
+        .auth-onboard-desc {
+            font-size: 0.7rem;
+            color: #B4B4BE;
+            line-height: 1.35;
+        }
+        .auth-captcha-wrap {
+            margin: 6px 0 6px 0;
+        }
+        .auth-captcha-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #E5E5E5;
+            margin-bottom: 6px;
+        }
+        .auth-captcha-img {
+            display: block;
+            width: 210px;
+            max-width: 100%;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid #33333A;
+            background: #140E12;
         }
         @keyframes authOrbFloatA {
             0% { transform: translate3d(0, 0, 0) scale(1); }
@@ -3363,6 +3559,10 @@ if not is_auth:
                 height: 84px;
                 border-radius: 8px;
             }
+            .auth-onboard-grid {
+                grid-template-columns: 1fr;
+                gap: 7px;
+            }
         }
         @media (prefers-reduced-motion: reduce) {
             .auth-orb, .auth-beam, .auth-marquee-row, .auth-spark, .auth-live-dot {
@@ -3383,17 +3583,19 @@ oauth_toast = st.session_state.pop("oauth_toast", None)
 if oauth_toast:
     st.toast(oauth_toast)
 
-auto_close_nonce = st.session_state.pop("_auto_close_sidebar_nonce", None)
-if auto_close_nonce:
+auto_close_task = st.session_state.pop("_auto_close_sidebar_task", None)
+if auto_close_task and isinstance(auto_close_task, tuple) and len(auto_close_task) == 2:
+    task_nonce, task_delay_ms = auto_close_task
     components.html(
         f"""
         <script>
         (function() {{
             const w = window.parent;
             const d = w.document;
-            const nonce = "{auto_close_nonce}";
-            if (w.__tedPostLoginSidebarNonce === nonce) return;
-            w.__tedPostLoginSidebarNonce = nonce;
+            const nonce = "{task_nonce}";
+            const delayMs = {int(task_delay_ms)};
+            if (w.__tedSidebarAutoCloseNonce === nonce) return;
+            w.__tedSidebarAutoCloseNonce = nonce;
             if (w.__tedSidebarAutoCloseTimer) {{
                 clearTimeout(w.__tedSidebarAutoCloseTimer);
                 w.__tedSidebarAutoCloseTimer = null;
@@ -3406,15 +3608,17 @@ if auto_close_nonce:
                     w.__tedSidebarAutoCloseTimer = null;
                 }}
             }};
-            d.addEventListener('pointerdown', (ev) => {{
-                const t = ev.target;
-                if (t && t.closest && (
-                    t.closest('[data-testid="stExpandSidebarButton"]') ||
-                    t.closest('[data-testid="stSidebarCollapseButton"]')
-                )) {{
-                    cancelAutoClose();
-                }}
-            }}, true);
+            if (delayMs > 100) {{
+                d.addEventListener('pointerdown', (ev) => {{
+                    const t = ev.target;
+                    if (t && t.closest && (
+                        t.closest('[data-testid="stExpandSidebarButton"]') ||
+                        t.closest('[data-testid="stSidebarCollapseButton"]')
+                    )) {{
+                        cancelAutoClose();
+                    }}
+                }}, true);
+            }}
             w.__tedSidebarAutoCloseTimer = setTimeout(() => {{
                 w.__tedSidebarAutoCloseTimer = null;
                 if (userInteracted) return;
@@ -3427,7 +3631,7 @@ if auto_close_nonce:
                     ? rawBtn.querySelector('button')
                     : rawBtn;
                 if (btn) btn.click();
-            }}, 2000);
+            }}, delayMs);
         }})();
         </script>
         """,
@@ -3458,7 +3662,7 @@ with st.sidebar:
     )
     u_col1, u_col2 = st.columns([1.1, 1.0], gap="small")
     with u_col1:
-        st.button("Profile", key="side_profile_btn", width="stretch", on_click=go_to_page, args=("Account",))
+        st.button("Profile", key="side_profile_btn", width="stretch", on_click=go_to_page, args=("Account", True))
     with u_col2:
         st.button("Log Out", key="side_logout_btn", width="stretch", on_click=logout_user)
 
@@ -3479,7 +3683,7 @@ with st.sidebar:
             type="primary" if active_page == page_key else "secondary",
             width="stretch",
             on_click=go_to_page,
-            args=(page_key,),
+            args=(page_key, True),
         )
 
     st.markdown("<hr class='side-divider'/>", unsafe_allow_html=True)
@@ -3896,8 +4100,29 @@ elif active_page == "Home":
                     args=(cat_name, False),
                 )
 
-    # Automatic personalized row on Home once user has viewed or saved talks
+    # First-visit quick orientation banner on Home
     profile_seeds = list(dict.fromkeys(st.session_state["history"][:5] + st.session_state["saved_talks"][:5]))
+    if not profile_seeds and not st.session_state.get("_onboard_dismissed", False):
+        wb_left, wb_right = st.columns([5.2, 0.9], gap="small")
+        with wb_left:
+            render_html(
+                """
+                <div class="yt-welcome-banner">
+                    <div class="yt-welcome-title">Welcome to TEDTalks AI — Explore &amp; Watch Directly Here</div>
+                    <div class="yt-welcome-text">
+                        Click any talk below to play the video right inside this app alongside AI &ldquo;Up Next&rdquo; recommendations,
+                        filter topics above, or open the top-left menu (&raquo;) for Trending, Watch Later &amp; Feed Filters.
+                    </div>
+                </div>
+                """
+            )
+        with wb_right:
+            st.write("")
+            if st.button("Got it", key="home_onboard_dismiss", width="stretch"):
+                st.session_state["_onboard_dismissed"] = True
+                st.rerun()
+
+    # Automatic personalized row on Home once user has viewed or saved talks
     if category_choice == "All" and profile_seeds:
         allowed_home_set = set(np.flatnonzero(mask).tolist())
         raw_auto_recs = engine.recommend_for_watchlist(profile_seeds, top_n=18, hybrid=True, include_keywords=True)
@@ -4095,7 +4320,11 @@ elif active_page == "Watch":
 
     # -------- Left: Main Stage & Video Info --------
     with watch_col:
-        if show_thumbnails and sel_photo.startswith("http"):
+        embed_url = build_ted_embed_url(sel_url)
+        if embed_url:
+            with st.container(key="yt_video_player"):
+                components.iframe(embed_url, height=450)
+        elif show_thumbnails and sel_photo.startswith("http"):
             play_href = html.escape(sel_url) if sel_url.startswith("http") else "#"
             play_target = 'target="_blank" rel="noopener"' if sel_url.startswith("http") else ""
             render_html(

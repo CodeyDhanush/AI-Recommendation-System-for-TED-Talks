@@ -8,6 +8,8 @@ from __future__ import annotations
 import base64
 from datetime import datetime, timedelta, timezone
 import hashlib
+import html
+import io
 from pathlib import Path
 import re
 import secrets
@@ -679,3 +681,99 @@ def exchange_google_code(
         )
     except requests.RequestException as exc:
         return False, f"Network error contacting Google OAuth: {exc}", None
+
+
+CAPTCHA_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+def generate_captcha_challenge(length: int = 5) -> tuple[str, str]:
+    """Generate a visual PNG (or SVG fallback) CAPTCHA image data URI and expected code."""
+    code = "".join(secrets.choice(CAPTCHA_ALPHABET) for _ in range(max(4, int(length))))
+    width, height = 210, 60
+
+    try:
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+        img = Image.new("RGB", (width, height), (20, 14, 18))
+        draw = ImageDraw.Draw(img)
+
+        # Subtle background gradient tint
+        for x in range(width):
+            r = int(18 + (x / width) * 18)
+            g = int(12 + (x / width) * 6)
+            b = int(16 + (x / width) * 10)
+            draw.line([(x, 0), (x, height)], fill=(r, g, b))
+
+        # Scatter noise dots and crossing distraction lines
+        for _ in range(90):
+            nx = secrets.randbelow(width)
+            ny = secrets.randbelow(height)
+            nr = 120 + secrets.randbelow(100)
+            draw.point((nx, ny), fill=(nr, 45 + secrets.randbelow(70), 55 + secrets.randbelow(80)))
+
+        for _ in range(5):
+            x1 = secrets.randbelow(30)
+            y1 = secrets.randbelow(height)
+            x2 = width - 1 - secrets.randbelow(30)
+            y2 = secrets.randbelow(height)
+            line_col = (185 + secrets.randbelow(60), 40 + secrets.randbelow(70), 55 + secrets.randbelow(80))
+            draw.line([(x1, y1), (x2, y2)], fill=line_col, width=1 + secrets.randbelow(2))
+
+        try:
+            font = ImageFont.load_default(size=28)
+        except TypeError:
+            font = ImageFont.load_default()
+
+        char_colors = [
+            (255, 255, 255),
+            (255, 196, 196),
+            (248, 113, 113),
+            (229, 231, 235),
+        ]
+        slot_w = (width - 28) // len(code)
+        for idx, ch in enumerate(code):
+            glyph = Image.new("RGBA", (42, 46), (0, 0, 0, 0))
+            gdraw = ImageDraw.Draw(glyph)
+            col = char_colors[idx % len(char_colors)]
+            gdraw.text((8, 6), ch, font=font, fill=col + (255,))
+            angle = secrets.randbelow(37) - 18  # -18..+18 deg tilt
+            rotated = glyph.rotate(angle, resample=Image.BICUBIC, expand=False)
+            px = 12 + idx * slot_w + (secrets.randbelow(5) - 2)
+            py = 6 + (secrets.randbelow(9) - 4)
+            img.paste(rotated, (px, py), rotated)
+
+        img = img.filter(ImageFilter.SMOOTH_MORE)
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        return f"data:image/png;base64,{b64}", code
+    except Exception:
+        # Pure-Python distorted SVG fallback when Pillow is unavailable
+        lines_svg = "".join(
+            f'<line x1="{secrets.randbelow(25)}" y1="{secrets.randbelow(height)}" '
+            f'x2="{width - secrets.randbelow(25)}" y2="{secrets.randbelow(height)}" '
+            f'stroke="#E50914" stroke-opacity="0.45" stroke-width="1.5"/>'
+            for _ in range(5)
+        )
+        chars_svg = "".join(
+            f'<text x="{22 + i * 36}" y="{38 + (secrets.randbelow(9) - 4)}" '
+            f'fill="#FFFFFF" font-family="monospace" font-size="26" font-weight="bold" '
+            f'transform="rotate({secrets.randbelow(31) - 15} {28 + i * 36} 34)">{html.escape(ch)}</text>'
+            for i, ch in enumerate(code)
+        )
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
+            f'<rect width="{width}" height="{height}" rx="8" fill="#161014"/>'
+            f"{lines_svg}{chars_svg}</svg>"
+        )
+        b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+        return f"data:image/svg+xml;base64,{b64}", code
+
+
+def verify_captcha_answer(user_input: str | None, expected_answer: str | None) -> bool:
+    """Case-insensitive constant-time check for human CAPTCHA verification."""
+    u = (user_input or "").strip().upper()
+    exp = (expected_answer or "").strip().upper()
+    if not u or not exp:
+        return False
+    return secrets.compare_digest(u, exp)

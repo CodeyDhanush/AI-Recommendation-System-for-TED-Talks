@@ -134,6 +134,15 @@ class TestAuthModule(unittest.TestCase):
         auth.delete_session_token(tok2)
         self.assertIsNone(auth.get_user_by_session(tok2))
 
+    def test_captcha_challenge_and_verification(self) -> None:
+        uri, code = auth.generate_captcha_challenge(length=5)
+        self.assertTrue(uri.startswith("data:image/png;base64,") or uri.startswith("data:image/svg+xml;base64,"))
+        self.assertEqual(len(code), 5)
+        self.assertTrue(auth.verify_captcha_answer(code, code))
+        self.assertTrue(auth.verify_captcha_answer(f" {code.lower()} ", code))
+        self.assertFalse(auth.verify_captcha_answer("WRONG", code))
+        self.assertFalse(auth.verify_captcha_answer("", code))
+
 
 class TestRecommenderModule(unittest.TestCase):
     def setUp(self) -> None:

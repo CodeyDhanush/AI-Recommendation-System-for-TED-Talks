@@ -219,45 +219,16 @@ def live_browser():
 
 
 def _ensure_signed_in_e2e_user(browser: _LiveBrowser) -> None:
-    """Sign into the live app using a deterministic pytest account (registering if needed)."""
+    """Use pre-authenticated LIVE_SESSION_TOKEN when auth forms are gated by CAPTCHA."""
     already_in = browser.eval_app("return Boolean(d.querySelector('div.st-key-yt_topbar'));")
     if already_in:
         return
 
-    e2e_user = "pytest_e2e_bot"
-    e2e_email = "pytest_e2e_bot@example.com"
-    e2e_pw = "PytestBot!2026"
+    live_sid = os.environ.get("LIVE_SESSION_TOKEN", "").strip()
+    if not live_sid:
+        pytest.skip("Auth forms are protected by CAPTCHA; provide LIVE_SESSION_TOKEN for live authenticated E2E checks")
 
-    browser.fill_app_input(".st-key-login_ident_input input", e2e_user)
-    browser.fill_app_input(".st-key-login_pw_input input", e2e_pw)
-    browser.click_app_selector('.st-key-FormSubmitter-login_form-Sign-In button')
-
-    # Wait briefly for successful login transition before falling back to Create Account
-    try:
-        browser.wait_until(
-            lambda: browser.eval_app("return Boolean(d.querySelector('div.st-key-yt_topbar'));"),
-            timeout=6.0,
-        )
-        return
-    except TimeoutError:
-        pass
-
-    # Account may not exist in ephemeral container yet -> switch to Create Account tab
-    browser.click_app_selector('[role="tab"]:nth-of-type(2)')
-    browser.wait_until(
-        lambda: browser.eval_app(
-            "return Boolean(d.querySelector('div.st-key-yt_topbar')) "
-            "|| Boolean(d.querySelector('.st-key-reg_user_input input'));"
-        ),
-        timeout=12.0,
-    )
-    if browser.eval_app("return Boolean(d.querySelector('div.st-key-yt_topbar'));"):
-        return
-    browser.fill_app_input(".st-key-reg_user_input input", e2e_user)
-    browser.fill_app_input(".st-key-reg_email_input input", e2e_email)
-    browser.fill_app_input(".st-key-reg_pw_input input", e2e_pw)
-    browser.fill_app_input(".st-key-reg_pwc_input input", e2e_pw)
-    browser.click_app_selector('.st-key-FormSubmitter-signup_form-Create-Account button')
+    browser.cdp("Page.navigate", {"url": f"{LIVE_URL}?sid={live_sid}"})
     browser.wait_until(
         lambda: browser.eval_app("return Boolean(d.querySelector('div.st-key-yt_topbar'));"),
         timeout=25.0,
@@ -274,16 +245,20 @@ def test_live_http_endpoints_healthy() -> None:
 
 
 def test_live_auth_screen_and_google_oauth_button(live_browser: _LiveBrowser) -> None:
-    """Verify live Auth screen, Sign In/Create Account tabs, and Google OAuth2 link."""
+    """Verify live Auth screen, onboarding cards, CAPTCHA, tabs, and Google OAuth2 link."""
     info = live_browser.eval_app(
         "const link = d.querySelector('a.google-oauth-btn');"
         "const tabs = [...d.querySelectorAll('[role=\"tab\"]')].map(t => t.innerText.trim());"
         "const exc = d.querySelectorAll('[data-testid=\"stException\"]').length;"
-        "return {title: document.title, tabs, href: link ? link.href : null, target: link ? link.target : null, rel: link ? link.rel : null, exc};"
+        "const cards = d.querySelectorAll('.auth-onboard-card').length;"
+        "const capImgs = d.querySelectorAll('img.auth-captcha-img').length;"
+        "return {title: document.title, tabs, cards, capImgs, href: link ? link.href : null, target: link ? link.target : null, rel: link ? link.rel : null, exc};"
     )
     assert info is not None
     assert info["exc"] == 0
     assert "TEDTalks" in info["title"]
+    assert info["cards"] == 3
+    assert info["capImgs"] >= 1
     assert len(info["tabs"]) == 2
     assert any("Sign In" in t for t in info["tabs"])
     assert any("Create Account" in t for t in info["tabs"])
@@ -354,6 +329,7 @@ def test_live_authenticated_desktop_topbar_and_no_duplicates(live_browser: _Live
 
 def test_live_search_clear_and_back_forward_non_revival(live_browser: _LiveBrowser) -> None:
     """Live Search -> Clear X returns Home and prevents Back/Forward from reviving cleared search."""
+    _ensure_signed_in_e2e_user(live_browser)
     live_browser.fill_app_input(".st-key-search_query input", "climate")
     live_browser.click_app_selector(".st-key-top_search_btn button")
 
@@ -386,6 +362,7 @@ def test_live_search_clear_and_back_forward_non_revival(live_browser: _LiveBrows
 
 def test_live_mobile_layout_search_and_sidebar_width(live_browser: _LiveBrowser) -> None:
     """Verify 390x844 mobile view: single-row topbar, aligned mobile search, <=50% sidebar drawer."""
+    _ensure_signed_in_e2e_user(live_browser)
     live_browser.set_viewport(390, 844, mobile=True)
     live_browser.wait_until(
         lambda: live_browser.eval_app(

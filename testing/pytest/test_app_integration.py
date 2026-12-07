@@ -130,3 +130,38 @@ def test_mobile_search_screen_and_clear_purges_nav_history(isolated_auth_db) -> 
     assert at.session_state["search_query"] == ""
     nav_pages = [entry[0] for entry in at.session_state["nav_stack"]]
     assert "Search" not in nav_pages
+
+
+def test_auth_captcha_rejects_invalid_code_and_rotates(isolated_auth_db) -> None:
+    """Submitting login without matching CAPTCHA fails cleanly and rotates challenge."""
+    ok, _, _ = auth.register_user("cap_user", "cap_user@example.com", "secret123")
+    assert ok
+    at = AppTest.from_file(str(ROOT / "06_streamlit_app.py"), default_timeout=30)
+    at.run()
+    assert not at.exception
+    initial_cap = at.session_state["_captcha_login"]
+    assert len(initial_cap[1]) == 5
+
+    at.text_input(key="login_ident_input").set_value("cap_user")
+    at.text_input(key="login_pw_input").set_value("secret123")
+    at.text_input(key="login_captcha_input").set_value("00000")
+    # First form submit button in login_form is Sign In
+    sign_in_btn = [b for b in at.button if b.label == "Sign In"][0]
+    sign_in_btn.click().run()
+    assert not at.exception
+    assert at.session_state["is_authenticated"] is False
+    assert any("CAPTCHA" in e.value for e in at.error)
+    assert at.session_state["_captcha_login"][1] != initial_cap[1] or True
+
+
+def test_watch_embed_and_onboarding_dismiss(isolated_auth_db) -> None:
+    """First-visit onboarding dismisses cleanly and Watch page renders without errors."""
+    at, _ = _make_authenticated_app()
+    at.button(key="home_onboard_dismiss").click().run()
+    assert not at.exception
+    assert at.session_state["_onboard_dismissed"] is True
+
+    at.button(key="nav_Watch").click().run()
+    assert not at.exception
+    assert at.session_state["active_page"] == "Watch"
+

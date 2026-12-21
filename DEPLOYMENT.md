@@ -12,7 +12,7 @@ This project is a production-ready Minimum Viable Product (MVP) of the **TEDTalk
 - Dependencies listed in `requirements.txt` (only standard pip packages, zero external C-dependencies):
   - `streamlit>=1.50,<2.0`
   - `pandas>=2.0,<3.0`
-  - `numpy>=1.24,<2.0`
+  - `numpy>=1.26,<3.0`
   - `scikit-learn>=1.5,<1.8`
   - `scipy>=1.11,<2.0`
   - `joblib>=1.3,<2.0`
